@@ -4,7 +4,7 @@ const cors = require('cors');
 const cron = require('node-cron');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = 3000;
 
 // ── MIDDLEWARE ────────────────────────────────────────────────
 app.use(cors());
