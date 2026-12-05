@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CallPerf — Qualité des appels</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #fff; --ink: #1c2330; --muted: #667085; --line: #e4e7ec;
+    --accent: #2457d6; --good: #1a7f4b; --mid: #b7791f; --bad: #c0362c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  header { background: var(--card); border-bottom: 1px solid var(--line); padding: 16px 24px; display: flex; align-items: baseline; gap: 12px; }
+  header h1 { margin: 0; font-size: 20px; }
+  header span { color: var(--muted); font-size: 14px; }
+  main { max-width: 980px; margin: 0 auto; padding: 24px; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+  .row { display: flex; gap: 16px; flex-wrap: wrap; align-items: end; }
+  label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+  input[type=text], input[type=password] { padding: 9px 11px; border: 1px solid var(--line); border-radius: 7px; font: inherit; min-width: 240px; }
+  button { font: inherit; padding: 9px 16px; border-radius: 7px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+  button.ghost { background: #fff; color: var(--accent); }
+  button:disabled { opacity: .5; cursor: default; }
+  #drop { margin-top: 16px; border: 2px dashed #b9c3d6; border-radius: 10px; padding: 36px 20px; text-align: center; color: var(--muted); cursor: pointer; transition: .15s; }
+  #drop.over { border-color: var(--accent); background: #eef3ff; color: var(--accent); }
+  #drop strong { color: var(--ink); }
+  .hint { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 12px; flex-wrap: wrap; }
+  .toolbar h2 { margin: 0; font-size: 17px; }
+  .summary { color: var(--muted); font-size: 14px; }
+  .result { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 12px; }
+  .result-head { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+  .file { font-weight: 600; word-break: break-all; }
+  .agent { color: var(--muted); font-size: 13px; }
+  .score { font-size: 28px; font-weight: 700; line-height: 1; white-space: nowrap; }
+  .score small { font-size: 14px; color: var(--muted); font-weight: 400; }
+  .good { color: var(--good); } .mid { color: var(--mid); } .bad { color: var(--bad); }
+  .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 99px; margin-top: 6px; }
+  .badge.yes { background: #e3f4ea; color: var(--good); } .badge.no { background: #f2f4f7; color: var(--muted); }
+  .resume { margin: 10px 0; }
+  .bars { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px 18px; margin: 10px 0; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 13px; }
+  .bar { height: 6px; background: #edf0f4; border-radius: 3px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent); }
+  .lists { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .lists h4 { margin: 8px 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
+  .lists ul { margin: 0; padding-left: 18px; }
+  details { margin-top: 10px; font-size: 14px; }
+  details p { white-space: pre-wrap; background: #f8f9fb; padding: 10px; border-radius: 6px; max-height: 260px; overflow: auto; }
+  .status { color: var(--muted); font-size: 14px; }
+  .status.err { color: var(--bad); }
+  .spinner { display: inline-block; width: 12px; height: 12px; border: 2px solid #c6d2ee; border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; vertical-align: -1px; margin-right: 6px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #codeBox { display: none; }
+  @media (max-width: 640px) { .lists { grid-template-columns: 1fr; } input[type=text], input[type=password] { min-width: 0; width: 100%; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>CallPerf</h1>
+  <span>Contrôle qualité automatique des appels</span>
+</header>
+
+<main>
+  <section class="panel">
+    <div class="row">
+      <div id="codeBox">
+        <label for="code">Code d'accès</label>
+        <input type="password" id="code" autocomplete="off">
+      </div>
+      <div>
+        <label for="agent">Nom de l'agent</label>
+        <input type="text" id="agent" placeholder="ex. Windoline">
+      </div>
+    </div>
+    <div id="drop" tabindex="0" role="button" aria-label="Choisir des enregistrements">
+      <strong>Déposez les enregistrements ici</strong><br>
+      ou cliquez pour les choisir (MP3, WAV, M4A…)
+    </div>
+    <input type="file" id="picker" accept=".mp3,.wav,.m4a,.ogg,.webm,.mp4,.mpeg,.mpga,audio/*" multiple hidden>
+    <div class="hint">25 Mo maximum par fichier, 20 fichiers à la fois. Chaque appel prend environ 20 à 60 secondes.</div>
+  </section>
+
+  <section id="resultsSection" hidden>
+    <div class="toolbar">
+      <div>
+        <h2>Résultats</h2>
+        <div class="summary" id="summary"></div>
+      </div>
+      <div>
+        <button class="ghost" id="csvBtn" disabled>Exporter en CSV</button>
+        <button class="ghost" id="clearBtn">Vider</button>
+      </div>
+    </div>
+    <div id="results"></div>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const done = [];          // résultats réussis, pour l'export
+let queue = [];
+let busy = false;
+let codeRequired = false;
+let maxFiles = 20;
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const tone = (score) => score >= 75 ? 'good' : score >= 50 ? 'mid' : 'bad';
+
+$('agent').value = localStorage.getItem('callperf_agent') || '';
+$('code').value = localStorage.getItem('callperf_code') || '';
+$('agent').addEventListener('change', () => localStorage.setItem('callperf_agent', $('agent').value.trim()));
+$('code').addEventListener('change', () => localStorage.setItem('callperf_code', $('code').value));
+
+fetch('api/upload/config').then(r => r.json()).then(cfg => {
+  codeRequired = cfg.codeRequired;
+  maxFiles = cfg.maxFiles || 20;
+  $('codeBox').style.display = codeRequired ? 'block' : 'none';
+}).catch(() => {});
+
+const drop = $('drop');
+drop.addEventListener('click', () => $('picker').click());
+drop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('picker').click(); } });
+drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
+drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); addFiles(e.dataTransfer.files); });
+$('picker').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+
+function addFiles(list) {
+  let files = Array.from(list);
+  if (!files.length) return;
+  if (codeRequired && !$('code').value) { alert("Entrez d'abord le code d'accès."); $('code').focus(); return; }
+  if (files.length > maxFiles) { alert(`Maximum ${maxFiles} fichiers à la fois. Les ${maxFiles} premiers seront analysés.`); files = files.slice(0, maxFiles); }
+  const agent = $('agent').value.trim() || 'Agent inconnu';
+  $('resultsSection').hidden = false;
+  for (const file of files) {
+    const card = document.createElement('div');
+    card.className = 'result';
+    card.innerHTML = `<div class="file">${esc(file.name)}</div><div class="agent">${esc(agent)}</div><div class="status">En attente…</div>`;
+    $('results').prepend(card);
+    queue.push({ file, agent, card });
+  }
+  updateSummary();
+  if (!busy) next();
+}
+
+async function next() {
+  const job = queue.shift();
+  if (!job) { busy = false; updateSummary(); return; }
+  busy = true;
+  const status = job.card.querySelector('.status');
+  if (job.file.size > 25 * 1024 * 1024) { showError(job.card, 'Fichier trop lourd (25 Mo maximum)'); return next(); }
+  status.innerHTML = '<span class="spinner"></span>Transcription et analyse en cours…';
+  updateSummary();
+  try {
+    const form = new FormData();
+    form.append('agent', job.agent);
+    form.append('file', job.file);
+    const res = await fetch('api/upload', { method: 'POST', body: form, headers: { 'x-access-code': $('code').value } });
+    const data = await res.json().catch(() => ({ error: 'Réponse illisible du serveur' }));
+    if (!res.ok) throw new Error(data.error || ('Erreur ' + res.status));
+    done.push(data);
+    renderResult(job.card, data);
+  } catch (e) {
+    showError(job.card, e.message === 'Failed to fetch' ? 'Serveur injoignable' : e.message);
+  }
+  next();
+}
+
+function showError(card, msg) {
+  const s = card.querySelector('.status');
+  s.className = 'status err';
+  s.textContent = msg;
+}
+
+function renderResult(card, d) {
+  const crit = [['Intro', d.intro], ['Script', d.script], ['Objections', d.objection], ['Clarté', d.clarte], ['Closing', d.closing]];
+  const list = (arr) => (arr && arr.length) ? '<ul>' + arr.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : '<div class="status">Aucune</div>';
+  card.innerHTML = `
+    <div class="result-head">
+      <div>
+        <div class="file">${esc(d.fichier)}</div>
+        <div class="agent">${esc(d.agent)}</div>
+        <span class="badge ${d.rdv_pris ? 'yes' : 'no'}">${d.rdv_pris ? 'RDV pris' : 'Pas de RDV'}</span>
+      </div>
+      <div class="score ${tone(d.score_total)}">${esc(d.score_total)}<small> / 100</small></div>
+    </div>
+    ${d.resume ? `<p class="resume">${esc(d.resume)}</p>` : ''}
+    <div class="bars">
+      ${crit.map(([n, v]) => `<div><div class="bar-label"><span>${n}</span><span>${esc(v)}/20</span></div><div class="bar"><i style="width:${Math.max(0, Math.min(100, (Number(v) || 0) * 5))}%"></i></div></div>`).join('')}
+    </div>
+    <div class="lists">
+      <div><h4>Erreurs</h4>${list(d.erreurs)}</div>
+      <div><h4>Recommandations</h4>${list(d.recommandations)}</div>
+    </div>
+    <details><summary>Voir la transcription</summary><p>${esc(d.transcription)}</p></details>`;
+}
+
+function updateSummary() {
+  const n = done.length;
+  const avg = n ? Math.round(done.reduce((a, d) => a + (Number(d.score_total) || 0), 0) / n) : null;
+  const rdv = done.filter(d => d.rdv_pris).length;
+  const waiting = queue.length + (busy ? 1 : 0);
+  $('summary').textContent = [
+    n ? `${n} appel${n > 1 ? 's' : ''} analysé${n > 1 ? 's' : ''}` : '',
+    avg !== null ? `moyenne ${avg}/100` : '',
+    n ? `${rdv} RDV` : '',
+    waiting ? `${waiting} en cours` : ''
+  ].filter(Boolean).join(' · ');
+  $('csvBtn').disabled = n === 0;
+}
+
+$('clearBtn').addEventListener('click', () => {
+  if (busy && !confirm('Des analyses sont en cours. Vider quand même la liste ?')) return;
+  queue = []; done.length = 0; $('results').innerHTML = ''; updateSummary();
+  if (!busy) $('resultsSection').hidden = true;
+});
+
+$('csvBtn').addEventListener('click', () => {
+  const cols = ['fichier', 'agent', 'score_total', 'intro', 'script', 'objection', 'clarte', 'closing', 'rdv_pris', 'resume', 'erreurs', 'recommandations'];
+  const cell = (v) => '"' + String(Array.isArray(v) ? v.join(' | ') : (v === true ? 'oui' : v === false ? 'non' : v ?? '')).replace(/"/g, '""') + '"';
+  const rows = [cols.join(';'), ...done.map(d => cols.map(c => cell(d[c])).join(';'))];
+  const blob = new Blob(['﻿' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `qualite_appels_${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+</script>
+</body>
+</html>

@@ -3,11 +3,23 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+// Client créé au premier usage : sans clé, le serveur démarre quand même
+let client = null;
+const openai = new Proxy({}, {
+  get(_, prop) {
+    if (!client) {
+      if (!process.env.OPENAI_API_KEY) throw new Error('Clé OPENAI_API_KEY non configurée sur le serveur');
+      client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+    }
+    return client[prop];
+  }
+});
 
 // Transcrire un fichier audio avec Whisper
 async function transcribeAudio(audioBuffer, filename = 'call.mp3') {
-  const tmpPath = path.join(os.tmpdir(), filename);
+  // Nom temporaire unique (deux envois simultanés ne s'écrasent pas) en gardant l'extension
+  const ext = (path.extname(filename) || '.mp3').toLowerCase().replace(/[^a-z0-9.]/g, '');
+  const tmpPath = path.join(os.tmpdir(), `callperf_${Date.now()}_${Math.random().toString(36).slice(2)}${ext}`);
   fs.writeFileSync(tmpPath, audioBuffer);
 
   try {
@@ -56,12 +68,24 @@ Critères de notation:
     model:       'gpt-4o-mini',
     messages:    [{ role: 'user', content: prompt }],
     temperature: 0.3,
-    max_tokens:  600
+    max_tokens:  800,
+    response_format: { type: 'json_object' }
   });
 
   try {
     const text = response.choices[0].message.content;
-    return JSON.parse(text);
+    const r = JSON.parse(text);
+    const n = (v, max) => Math.max(0, Math.min(max, Math.round(Number(v) || 0)));
+    const parts = { intro: n(r.intro, 20), script: n(r.script, 20), objection: n(r.objection, 20),
+                    clarte: n(r.clarte, 20), closing: n(r.closing, 20) };
+    return {
+      ...parts,
+      score_total: Object.values(parts).reduce((a, b) => a + b, 0),
+      rdv_pris: r.rdv_pris === true,
+      erreurs: Array.isArray(r.erreurs) ? r.erreurs : [],
+      recommandations: Array.isArray(r.recommandations) ? r.recommandations : [],
+      resume: r.resume || ''
+    };
   } catch {
     return {
       score_total: 50, intro: 10, script: 10, objection: 10, clarte: 10, closing: 10,
