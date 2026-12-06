@@ -2,100 +2,331 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <title>CallPerf — Qualité des appels</title>
 <style>
+  /* ── Couleurs et matières ─────────────────────────────────── */
   :root {
-    --bg: #f6f7f9; --card: #fff; --ink: #1c2330; --muted: #667085; --line: #e4e7ec;
-    --accent: #2457d6; --good: #1a7f4b; --mid: #b7791f; --bad: #c0362c;
+    --bg: #f5f5f7;
+    --surface: #ffffff;
+    --surface-2: #f2f2f5;
+    --ink: #1d1d1f;
+    --ink-2: #6e6e73;
+    --ink-3: #8e8e93;
+    --line: rgba(0, 0, 0, .08);
+    --accent: #0071e3;
+    --accent-soft: rgba(0, 113, 227, .09);
+    --good: #248a3d; --good-soft: rgba(36, 138, 61, .11);
+    --mid:  #b25000; --mid-soft:  rgba(178, 80, 0, .11);
+    --bad:  #d70015; --bad-soft:  rgba(215, 0, 21, .09);
+    --bar-material: rgba(245, 245, 247, .72);
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.04), 0 1px 1px rgba(0,0,0,.03);
+    --shadow-md: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06);
+    --radius: 18px;
+
+    /* Ressorts (amortissement 1.0 / 0.8), en courbes CSS */
+    --spring: linear(0, .102, .293, .48, .634, .75, .833, .89, .929, .954, .971, .981, .988, .993, .995, .997, .998, .999, .999, 1, 1);
+    --spring-bounce: linear(0, .082, .256, .448, .621, .76, .861, .93, .974, .999, 1.011, 1.015, 1.015, 1.013, 1.01, 1.007, 1.004, 1.003, 1.001, 1.001, 1);
   }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000000;
+      --surface: #1c1c1e;
+      --surface-2: #2c2c2e;
+      --ink: #f5f5f7;
+      --ink-2: #a1a1a6;
+      --ink-3: #8e8e93;
+      --line: rgba(255, 255, 255, .1);
+      --accent: #2997ff;
+      --accent-soft: rgba(41, 151, 255, .14);
+      --good: #30d158; --good-soft: rgba(48, 209, 88, .14);
+      --mid:  #ff9f0a; --mid-soft:  rgba(255, 159, 10, .14);
+      --bad:  #ff453a; --bad-soft:  rgba(255, 69, 58, .14);
+      --bar-material: rgba(22, 22, 23, .72);
+      --shadow-sm: none;
+      --shadow-md: none;
+    }
+  }
+
+  /* ── Base et typographie ──────────────────────────────────── */
   * { box-sizing: border-box; }
-  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
-  header { background: var(--card); border-bottom: 1px solid var(--line); padding: 16px 24px; display: flex; align-items: baseline; gap: 12px; }
-  header h1 { margin: 0; font-size: 20px; }
-  header span { color: var(--muted); font-size: 14px; }
-  main { max-width: 980px; margin: 0 auto; padding: 24px; }
-  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; margin-bottom: 20px; }
-  .row { display: flex; gap: 16px; flex-wrap: wrap; align-items: end; }
-  label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
-  input[type=text], input[type=password] { padding: 9px 11px; border: 1px solid var(--line); border-radius: 7px; font: inherit; min-width: 240px; }
-  button { font: inherit; padding: 9px 16px; border-radius: 7px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
-  button.ghost { background: #fff; color: var(--accent); }
-  button:disabled { opacity: .5; cursor: default; }
-  #drop { margin-top: 16px; border: 2px dashed #b9c3d6; border-radius: 10px; padding: 36px 20px; text-align: center; color: var(--muted); cursor: pointer; transition: .15s; }
-  #drop.over { border-color: var(--accent); background: #eef3ff; color: var(--accent); }
-  #drop strong { color: var(--ink); }
-  .hint { font-size: 13px; color: var(--muted); margin-top: 8px; }
-  .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 12px; flex-wrap: wrap; }
-  .toolbar h2 { margin: 0; font-size: 17px; }
-  .summary { color: var(--muted); font-size: 14px; }
-  .result { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 12px; }
-  .result-head { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
-  .file { font-weight: 600; word-break: break-all; }
-  .agent { color: var(--muted); font-size: 13px; }
-  .score { font-size: 28px; font-weight: 700; line-height: 1; white-space: nowrap; }
-  .score small { font-size: 14px; color: var(--muted); font-weight: 400; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font: 100%/1.47 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+    letter-spacing: -.011em;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1, h2, h3 { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, "Segoe UI", sans-serif; }
+  button, input { font: inherit; letter-spacing: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; box-shadow: 0 0 0 1px var(--accent); border-radius: 10px; }
+
+  /* ── Barre du haut, translucide ───────────────────────────── */
+  .bar {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--bar-material);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s;
+  }
+  .bar.scrolled { border-bottom-color: var(--line); }
+  .bar-inner {
+    max-width: 880px; margin: 0 auto; height: 52px;
+    padding: 0 max(20px, env(safe-area-inset-left));
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 1.0625rem; letter-spacing: -.022em; }
+  .brand svg { width: 22px; height: 22px; color: var(--accent); }
+  .live { font-size: .8125rem; color: var(--ink-2); display: flex; align-items: center; gap: 7px; }
+  .live[hidden] { display: none; }
+  .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .3; } }
+
+  main { max-width: 880px; margin: 0 auto; padding: 40px max(20px, env(safe-area-inset-left)) 80px; }
+
+  /* ── Titre ────────────────────────────────────────────────── */
+  .hero { margin: 8px 0 28px; }
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(2rem, 5.2vw, 3rem);
+    line-height: 1.07;
+    letter-spacing: -.032em;
+    font-weight: 700;
+  }
+  .hero p { margin: 10px 0 0; font-size: clamp(1.0625rem, 2vw, 1.25rem); color: var(--ink-2); letter-spacing: -.017em; max-width: 34em; }
+
+  /* ── Carte de dépôt ───────────────────────────────────────── */
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--line);
+  }
+  .upload { padding: 22px; }
+  .fields { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 18px; }
+  .fields.two { grid-template-columns: 1fr 1fr; }
+  .field label { display: block; font-size: .8125rem; font-weight: 500; color: var(--ink-2); margin: 0 0 6px 2px; letter-spacing: -.005em; }
+  .field input {
+    width: 100%; height: 44px; padding: 0 14px;
+    background: var(--surface-2); border: 1px solid transparent; border-radius: 12px;
+    font-size: 1.0625rem; outline: none;
+    transition: border-color .15s, background-color .15s, box-shadow .15s;
+  }
+  .field input::placeholder { color: var(--ink-3); }
+  .field input:focus { border-color: var(--accent); background: var(--surface); box-shadow: 0 0 0 4px var(--accent-soft); }
+  .field.invalid input { border-color: var(--bad); box-shadow: 0 0 0 4px var(--bad-soft); }
+  .field-msg { font-size: .8125rem; color: var(--bad); margin: 6px 0 0 2px; min-height: 0; }
+
+  .drop {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    min-height: 210px; padding: 28px 20px;
+    border-radius: 14px;
+    background: var(--surface-2);
+    border: 1.5px dashed color-mix(in srgb, var(--ink-3) 45%, transparent);
+    text-align: center; cursor: pointer; user-select: none;
+    transition: transform .45s var(--spring), background-color .2s, border-color .2s;
+  }
+  .drop:hover { border-color: var(--accent); }
+  .drop.pressed { transform: scale(.985); transition-duration: .1s; transition-timing-function: ease-out; }
+  .drop.over { transform: scale(1.012); background: var(--accent-soft); border-color: var(--accent); border-style: solid; }
+  .drop-icon {
+    width: 52px; height: 52px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--accent); color: #fff; margin-bottom: 8px;
+    transition: transform .5s var(--spring-bounce);
+  }
+  .drop.over .drop-icon { transform: translateY(-4px) scale(1.06); }
+  .drop-icon svg { width: 24px; height: 24px; }
+  .drop-title { font-size: 1.1875rem; font-weight: 600; letter-spacing: -.021em; }
+  .drop-sub { color: var(--ink-2); font-size: .9375rem; }
+  .drop-sub b { color: var(--accent); font-weight: 500; }
+  .hint { margin: 14px 2px 0; font-size: .8125rem; color: var(--ink-3); letter-spacing: -.003em; }
+
+  /* ── Résultats ────────────────────────────────────────────── */
+  .results-head { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 44px 0 14px; flex-wrap: wrap; }
+  .results-head h2 { margin: 0; font-size: 1.75rem; line-height: 1.14; letter-spacing: -.026em; font-weight: 700; }
+  .actions { display: flex; gap: 8px; }
+
+  .btn {
+    height: 34px; padding: 0 15px; border-radius: 99px; border: 0; cursor: pointer;
+    font-size: .875rem; font-weight: 500;
+    background: var(--surface); color: var(--accent); box-shadow: var(--shadow-sm);
+    border: 1px solid var(--line);
+    transition: transform .4s var(--spring), opacity .2s, background-color .15s;
+  }
+  .btn:hover { background: var(--surface-2); }
+  .btn:active { transform: scale(.96); transition-duration: .08s; transition-timing-function: ease-out; }
+  .btn:disabled { opacity: .4; cursor: default; transform: none; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+  .stat { padding: 14px 16px; }
+  .stat-label { font-size: .8125rem; color: var(--ink-2); font-weight: 500; }
+  .stat-value { font-size: 1.75rem; font-weight: 700; letter-spacing: -.026em; line-height: 1.15; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .stat-value small { font-size: .9375rem; font-weight: 500; color: var(--ink-3); letter-spacing: -.01em; }
+
+  .list { display: grid; gap: 12px; }
+  .result { padding: 20px 22px; overflow: hidden; }
+  .result.enter { animation: enter .6s var(--spring) both; }
+  @keyframes enter { from { opacity: 0; transform: translateY(12px) scale(.985); } }
+
+  .r-head { display: flex; gap: 16px; align-items: center; }
+  .r-meta { flex: 1; min-width: 0; }
+  .r-file { font-weight: 600; font-size: 1.0625rem; letter-spacing: -.02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .r-agent { color: var(--ink-2); font-size: .875rem; margin-top: 1px; }
+  .chip { display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; padding: 3px 10px; border-radius: 99px; font-size: .75rem; font-weight: 600; letter-spacing: 0; }
+  .chip.yes { background: var(--good-soft); color: var(--good); }
+  .chip.no { background: var(--surface-2); color: var(--ink-2); }
+
+  /* Anneau de score */
+  .ring { position: relative; width: 68px; height: 68px; flex: none; }
+  .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ring .track { stroke: var(--surface-2); }
+  .ring .val { stroke: currentColor; stroke-linecap: round; transition: stroke-dashoffset 1.1s var(--spring); }
+  .ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.375rem; font-weight: 700; letter-spacing: -.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
   .good { color: var(--good); } .mid { color: var(--mid); } .bad { color: var(--bad); }
-  .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 99px; margin-top: 6px; }
-  .badge.yes { background: #e3f4ea; color: var(--good); } .badge.no { background: #f2f4f7; color: var(--muted); }
-  .resume { margin: 10px 0; }
-  .bars { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px 18px; margin: 10px 0; }
-  .bar-label { display: flex; justify-content: space-between; font-size: 13px; }
-  .bar { height: 6px; background: #edf0f4; border-radius: 3px; overflow: hidden; }
-  .bar i { display: block; height: 100%; background: var(--accent); }
-  .lists { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  .lists h4 { margin: 8px 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
-  .lists ul { margin: 0; padding-left: 18px; }
-  details { margin-top: 10px; font-size: 14px; }
-  details p { white-space: pre-wrap; background: #f8f9fb; padding: 10px; border-radius: 6px; max-height: 260px; overflow: auto; }
-  .status { color: var(--muted); font-size: 14px; }
-  .status.err { color: var(--bad); }
-  .spinner { display: inline-block; width: 12px; height: 12px; border: 2px solid #c6d2ee; border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; vertical-align: -1px; margin-right: 6px; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  #codeBox { display: none; }
-  @media (max-width: 640px) { .lists { grid-template-columns: 1fr; } input[type=text], input[type=password] { min-width: 0; width: 100%; } }
+
+  /* État en cours */
+  .progress { margin-top: 14px; }
+  .progress-label { display: flex; justify-content: space-between; font-size: .8125rem; color: var(--ink-2); margin-bottom: 7px; font-variant-numeric: tabular-nums; }
+  .track-line { height: 4px; border-radius: 2px; background: var(--surface-2); overflow: hidden; }
+  .track-line i { display: block; height: 100%; width: 100%; background: var(--accent); border-radius: 2px; transform-origin: left; transform: scaleX(0); transition: transform .5s var(--spring); }
+  .track-line.indeterminate i { width: 35%; transform: none; animation: slide 1.3s cubic-bezier(.65, 0, .35, 1) infinite; }
+  @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
+  .err-box { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--bad-soft); color: var(--bad); font-size: .875rem; font-weight: 500; }
+
+  .resume { margin: 16px 0 0; font-size: 1rem; line-height: 1.5; color: var(--ink); }
+
+  .crit { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 18px; }
+  .crit-top { display: flex; justify-content: space-between; align-items: baseline; font-size: .8125rem; margin-bottom: 6px; }
+  .crit-top span { color: var(--ink-2); font-weight: 500; }
+  .crit-top b { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .crit .track-line i { transition-duration: .9s; }
+
+  .lists { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .lists > div { background: var(--surface-2); border-radius: 12px; padding: 12px 14px; }
+  .lists h4 { margin: 0 0 6px; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
+  .lists ul { margin: 0; padding-left: 18px; font-size: .9375rem; }
+  .lists li + li { margin-top: 4px; }
+  .lists .none { color: var(--ink-3); font-size: .9375rem; }
+
+  details { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+  summary { cursor: pointer; color: var(--accent); font-size: .9375rem; font-weight: 500; list-style: none; display: inline-flex; align-items: center; gap: 6px; }
+  summary::-webkit-details-marker { display: none; }
+  summary svg { width: 12px; height: 12px; transition: transform .35s var(--spring); }
+  details[open] summary svg { transform: rotate(90deg); }
+  details p { white-space: pre-wrap; margin: 10px 0 0; padding: 14px; border-radius: 12px; background: var(--surface-2); font-size: .9375rem; line-height: 1.55; max-height: 300px; overflow: auto; }
+
+  /* Notification */
+  .toast {
+    position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); z-index: 20;
+    transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+    padding: 12px 18px; border-radius: 14px; max-width: calc(100% - 40px);
+    background: rgba(29, 29, 31, .86); color: #fff; font-size: .9375rem; font-weight: 500;
+    -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+    box-shadow: 0 8px 30px rgba(0,0,0,.2);
+    transition: transform .5s var(--spring), opacity .25s;
+  }
+  .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+  @media (max-width: 680px) {
+    main { padding-top: 24px; }
+    .fields.two { grid-template-columns: 1fr; }
+    .crit { grid-template-columns: repeat(2, 1fr); }
+    .lists { grid-template-columns: 1fr; }
+    .stat { padding: 12px 14px; }
+    .stat-value { font-size: 1.375rem; }
+    .result { padding: 18px; }
+    .ring { width: 60px; height: 60px; }
+  }
+
+  /* ── Accessibilité ───────────────────────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    .result.enter { animation: fade .2s ease both !important; }
+    @keyframes fade { from { opacity: 0; } }
+    .track-line.indeterminate i { animation: none !important; width: 100%; opacity: .5; }
+    .drop.over, .drop.pressed, .drop.over .drop-icon { transform: none; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .bar { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom-color: var(--line); }
+    .toast { background: #1d1d1f; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+  @media (prefers-contrast: more) {
+    :root { --line: rgba(0,0,0,.35); --ink-2: #3a3a3c; --ink-3: #48484a; }
+    .drop { border-color: var(--ink-2); }
+  }
 </style>
 </head>
 <body>
-<header>
-  <h1>CallPerf</h1>
-  <span>Contrôle qualité automatique des appels</span>
+
+<header class="bar" id="bar">
+  <div class="bar-inner">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 7v10M21 12h0"/></svg>
+      CallPerf
+    </div>
+    <div class="live" id="live" hidden><span class="pulse"></span><span id="liveText"></span></div>
+  </div>
 </header>
 
 <main>
-  <section class="panel">
-    <div class="row">
-      <div id="codeBox">
+  <section class="hero">
+    <h1>Contrôle qualité des appels.</h1>
+    <p>Déposez les enregistrements : chaque appel est transcrit, noté sur 100 et commenté automatiquement.</p>
+  </section>
+
+  <section class="card upload">
+    <div class="fields" id="fields">
+      <div class="field" id="codeField" hidden>
         <label for="code">Code d'accès</label>
-        <input type="password" id="code" autocomplete="off">
+        <input type="password" id="code" autocomplete="off" placeholder="Code fourni par la direction">
+        <div class="field-msg" id="codeMsg"></div>
       </div>
-      <div>
+      <div class="field">
         <label for="agent">Nom de l'agent</label>
-        <input type="text" id="agent" placeholder="ex. Windoline">
+        <input type="text" id="agent" placeholder="ex. Windoline" autocomplete="off">
       </div>
     </div>
-    <div id="drop" tabindex="0" role="button" aria-label="Choisir des enregistrements">
-      <strong>Déposez les enregistrements ici</strong><br>
-      ou cliquez pour les choisir (MP3, WAV, M4A…)
+
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choisir des enregistrements à analyser">
+      <div class="drop-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>
+      </div>
+      <div class="drop-title">Déposez les enregistrements ici</div>
+      <div class="drop-sub">ou <b>choisissez des fichiers</b> — MP3, WAV, M4A…</div>
     </div>
     <input type="file" id="picker" accept=".mp3,.wav,.m4a,.ogg,.webm,.mp4,.mpeg,.mpga,audio/*" multiple hidden>
-    <div class="hint">25 Mo maximum par fichier, 20 fichiers à la fois. Chaque appel prend environ 20 à 60 secondes.</div>
+    <p class="hint">25 Mo maximum par fichier, 20 fichiers à la fois. Comptez 20 à 60 secondes par appel.</p>
   </section>
 
   <section id="resultsSection" hidden>
-    <div class="toolbar">
-      <div>
-        <h2>Résultats</h2>
-        <div class="summary" id="summary"></div>
-      </div>
-      <div>
-        <button class="ghost" id="csvBtn" disabled>Exporter en CSV</button>
-        <button class="ghost" id="clearBtn">Vider</button>
+    <div class="results-head">
+      <h2>Résultats</h2>
+      <div class="actions">
+        <button class="btn" id="csvBtn" disabled>Exporter en CSV</button>
+        <button class="btn" id="clearBtn">Effacer</button>
       </div>
     </div>
-    <div id="results"></div>
+
+    <div class="stats">
+      <div class="card stat"><div class="stat-label">Appels</div><div class="stat-value" id="sCount">0</div></div>
+      <div class="card stat"><div class="stat-label">Note moyenne</div><div class="stat-value" id="sAvg">—</div></div>
+      <div class="card stat"><div class="stat-label">RDV pris</div><div class="stat-value" id="sRdv">0</div></div>
+    </div>
+
+    <div class="list" id="results"></div>
   </section>
 </main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const $ = (id) => document.getElementById(id);
@@ -104,40 +335,83 @@ let queue = [];
 let busy = false;
 let codeRequired = false;
 let maxFiles = 20;
+const MAX_SIZE = 25 * 1024 * 1024;
+const RING = 2 * Math.PI * 28;  // circonférence de l'anneau de score
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const tone = (score) => score >= 75 ? 'good' : score >= 50 ? 'mid' : 'bad';
+const chevron = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg>';
 
+// ── Barre translucide : filet seulement quand le contenu passe dessous
+const bar = $('bar');
+addEventListener('scroll', () => bar.classList.toggle('scrolled', scrollY > 4), { passive: true });
+
+// ── Notification non bloquante
+let toastTimer;
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3800);
+}
+
+// ── Préférences mémorisées
 $('agent').value = localStorage.getItem('callperf_agent') || '';
 $('code').value = localStorage.getItem('callperf_code') || '';
 $('agent').addEventListener('change', () => localStorage.setItem('callperf_agent', $('agent').value.trim()));
+$('code').addEventListener('input', () => { $('codeField').classList.remove('invalid'); $('codeMsg').textContent = ''; });
 $('code').addEventListener('change', () => localStorage.setItem('callperf_code', $('code').value));
 
 fetch('api/upload/config').then(r => r.json()).then(cfg => {
   codeRequired = cfg.codeRequired;
   maxFiles = cfg.maxFiles || 20;
-  $('codeBox').style.display = codeRequired ? 'block' : 'none';
+  $('codeField').hidden = !codeRequired;
+  $('fields').classList.toggle('two', codeRequired);
 }).catch(() => {});
 
+// ── Zone de dépôt : réaction dès l'appui, pas au relâchement
 const drop = $('drop');
+let dragDepth = 0;
+drop.addEventListener('pointerdown', () => drop.classList.add('pressed'));
+['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => drop.addEventListener(ev, () => drop.classList.remove('pressed')));
 drop.addEventListener('click', () => $('picker').click());
 drop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('picker').click(); } });
-drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
-drop.addEventListener('dragleave', () => drop.classList.remove('over'));
-drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); addFiles(e.dataTransfer.files); });
+drop.addEventListener('dragenter', e => { e.preventDefault(); dragDepth++; drop.classList.add('over'); });
+drop.addEventListener('dragover', e => e.preventDefault());
+drop.addEventListener('dragleave', () => { if (--dragDepth <= 0) { dragDepth = 0; drop.classList.remove('over'); } });
+drop.addEventListener('drop', e => { e.preventDefault(); dragDepth = 0; drop.classList.remove('over'); addFiles(e.dataTransfer.files); });
 $('picker').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+// Un fichier lâché à côté de la zone ne doit pas ouvrir le MP3 dans l'onglet
+addEventListener('dragover', e => e.preventDefault());
+addEventListener('drop', e => e.preventDefault());
 
 function addFiles(list) {
   let files = Array.from(list);
   if (!files.length) return;
-  if (codeRequired && !$('code').value) { alert("Entrez d'abord le code d'accès."); $('code').focus(); return; }
-  if (files.length > maxFiles) { alert(`Maximum ${maxFiles} fichiers à la fois. Les ${maxFiles} premiers seront analysés.`); files = files.slice(0, maxFiles); }
+  if (codeRequired && !$('code').value) {
+    $('codeField').classList.add('invalid');
+    $('codeMsg').textContent = "Entrez d'abord le code d'accès.";
+    $('code').focus();
+    return;
+  }
+  if (files.length > maxFiles) {
+    toast(`Maximum ${maxFiles} fichiers à la fois : les ${maxFiles} premiers seront analysés.`);
+    files = files.slice(0, maxFiles);
+  }
   const agent = $('agent').value.trim() || 'Agent inconnu';
   $('resultsSection').hidden = false;
   for (const file of files) {
-    const card = document.createElement('div');
-    card.className = 'result';
-    card.innerHTML = `<div class="file">${esc(file.name)}</div><div class="agent">${esc(agent)}</div><div class="status">En attente…</div>`;
+    const card = document.createElement('article');
+    card.className = 'card result enter';
+    card.innerHTML = `
+      <div class="r-head">
+        <div class="r-meta"><div class="r-file">${esc(file.name)}</div><div class="r-agent">${esc(agent)}</div></div>
+      </div>
+      <div class="progress">
+        <div class="progress-label"><span class="p-text">En attente</span><span class="p-pct"></span></div>
+        <div class="track-line"><i></i></div>
+      </div>`;
     $('results').prepend(card);
     queue.push({ file, agent, card });
   }
@@ -145,56 +419,105 @@ function addFiles(list) {
   if (!busy) next();
 }
 
+// Envoi avec suivi de progression réel (fetch ne le donne pas)
+function send(job, onProgress) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', 'api/upload');
+    xhr.setRequestHeader('x-access-code', $('code').value);
+    xhr.upload.onprogress = e => e.lengthComputable && onProgress(e.loaded / e.total);
+    xhr.upload.onload = () => onProgress(1);
+    xhr.onload = () => {
+      let data;
+      try { data = JSON.parse(xhr.responseText); } catch { data = { error: 'Réponse illisible du serveur' }; }
+      if (xhr.status >= 200 && xhr.status < 300) resolve(data);
+      else reject(Object.assign(new Error(data.error || ('Erreur ' + xhr.status)), { status: xhr.status }));
+    };
+    xhr.onerror = () => reject(new Error('Serveur injoignable. Vérifiez la connexion et réessayez.'));
+    const form = new FormData();
+    form.append('agent', job.agent);
+    form.append('file', job.file);
+    xhr.send(form);
+  });
+}
+
 async function next() {
   const job = queue.shift();
   if (!job) { busy = false; updateSummary(); return; }
   busy = true;
-  const status = job.card.querySelector('.status');
-  if (job.file.size > 25 * 1024 * 1024) { showError(job.card, 'Fichier trop lourd (25 Mo maximum)'); return next(); }
-  status.innerHTML = '<span class="spinner"></span>Transcription et analyse en cours…';
+  const card = job.card;
+  const text = card.querySelector('.p-text');
+  const pct = card.querySelector('.p-pct');
+  const line = card.querySelector('.track-line');
+  const fill = line.querySelector('i');
+
+  if (job.file.size > MAX_SIZE) { showError(card, 'Fichier trop lourd : 25 Mo maximum.'); return next(); }
   updateSummary();
+  text.textContent = 'Envoi';
   try {
-    const form = new FormData();
-    form.append('agent', job.agent);
-    form.append('file', job.file);
-    const res = await fetch('api/upload', { method: 'POST', body: form, headers: { 'x-access-code': $('code').value } });
-    const data = await res.json().catch(() => ({ error: 'Réponse illisible du serveur' }));
-    if (!res.ok) throw new Error(data.error || ('Erreur ' + res.status));
+    const data = await send(job, p => {
+      fill.style.transform = `scaleX(${p})`;
+      pct.textContent = Math.round(p * 100) + ' %';
+      if (p >= 1) {
+        text.textContent = 'Transcription et analyse';
+        pct.textContent = '';
+        line.classList.add('indeterminate');
+      }
+    });
     done.push(data);
-    renderResult(job.card, data);
+    renderResult(card, data);
   } catch (e) {
-    showError(job.card, e.message === 'Failed to fetch' ? 'Serveur injoignable' : e.message);
+    if (e.status === 401) {
+      $('codeField').classList.add('invalid');
+      $('codeMsg').textContent = "Code d'accès incorrect.";
+    }
+    showError(card, e.message);
   }
+  updateSummary();
   next();
 }
 
 function showError(card, msg) {
-  const s = card.querySelector('.status');
-  s.className = 'status err';
-  s.textContent = msg;
+  const p = card.querySelector('.progress');
+  if (p) p.outerHTML = `<div class="err-box">${esc(msg)}</div>`;
 }
 
 function renderResult(card, d) {
+  const score = Number(d.score_total) || 0;
   const crit = [['Intro', d.intro], ['Script', d.script], ['Objections', d.objection], ['Clarté', d.clarte], ['Closing', d.closing]];
-  const list = (arr) => (arr && arr.length) ? '<ul>' + arr.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : '<div class="status">Aucune</div>';
+  const list = (arr) => (arr && arr.length) ? '<ul>' + arr.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : '<div class="none">Aucune</div>';
   card.innerHTML = `
-    <div class="result-head">
-      <div>
-        <div class="file">${esc(d.fichier)}</div>
-        <div class="agent">${esc(d.agent)}</div>
-        <span class="badge ${d.rdv_pris ? 'yes' : 'no'}">${d.rdv_pris ? 'RDV pris' : 'Pas de RDV'}</span>
+    <div class="r-head">
+      <div class="r-meta">
+        <div class="r-file" title="${esc(d.fichier)}">${esc(d.fichier)}</div>
+        <div class="r-agent">${esc(d.agent)}</div>
+        <span class="chip ${d.rdv_pris ? 'yes' : 'no'}">${d.rdv_pris ? '✓ RDV pris' : 'Pas de RDV'}</span>
       </div>
-      <div class="score ${tone(d.score_total)}">${esc(d.score_total)}<small> / 100</small></div>
+      <div class="ring ${tone(score)}" role="img" aria-label="Note ${score} sur 100">
+        <svg viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="28" fill="none" stroke-width="6"/>
+        <circle class="val" cx="32" cy="32" r="28" fill="none" stroke-width="6" stroke-dasharray="${RING}" stroke-dashoffset="${RING}"/></svg>
+        <b>${score}</b>
+      </div>
     </div>
     ${d.resume ? `<p class="resume">${esc(d.resume)}</p>` : ''}
-    <div class="bars">
-      ${crit.map(([n, v]) => `<div><div class="bar-label"><span>${n}</span><span>${esc(v)}/20</span></div><div class="bar"><i style="width:${Math.max(0, Math.min(100, (Number(v) || 0) * 5))}%"></i></div></div>`).join('')}
+    <div class="crit">
+      ${crit.map(([n, v]) => `<div><div class="crit-top"><span>${n}</span><b>${esc(v)}<span style="color:var(--ink-3);font-weight:400">/20</span></b></div>
+        <div class="track-line"><i data-v="${Math.max(0, Math.min(1, (Number(v) || 0) / 20))}"></i></div></div>`).join('')}
     </div>
     <div class="lists">
       <div><h4>Erreurs</h4>${list(d.erreurs)}</div>
       <div><h4>Recommandations</h4>${list(d.recommandations)}</div>
     </div>
-    <details><summary>Voir la transcription</summary><p>${esc(d.transcription)}</p></details>`;
+    <details><summary>${chevron} Voir la transcription</summary><p>${esc(d.transcription)}</p></details>`;
+
+  // Les jauges partent de zéro et se remplissent : on lit l'état de départ, puis on anime
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    card.querySelector('.ring .val').style.strokeDashoffset = RING * (1 - Math.max(0, Math.min(100, score)) / 100);
+    card.querySelectorAll('.crit i').forEach((el, i) => {
+      el.style.transitionDelay = (i * 40) + 'ms';
+      el.style.transform = `scaleX(${el.dataset.v})`;
+    });
+  }));
 }
 
 function updateSummary() {
@@ -202,17 +525,16 @@ function updateSummary() {
   const avg = n ? Math.round(done.reduce((a, d) => a + (Number(d.score_total) || 0), 0) / n) : null;
   const rdv = done.filter(d => d.rdv_pris).length;
   const waiting = queue.length + (busy ? 1 : 0);
-  $('summary').textContent = [
-    n ? `${n} appel${n > 1 ? 's' : ''} analysé${n > 1 ? 's' : ''}` : '',
-    avg !== null ? `moyenne ${avg}/100` : '',
-    n ? `${rdv} RDV` : '',
-    waiting ? `${waiting} en cours` : ''
-  ].filter(Boolean).join(' · ');
+  $('sCount').textContent = n;
+  $('sAvg').innerHTML = avg !== null ? `<span class="${tone(avg)}">${avg}</span><small> / 100</small>` : '—';
+  $('sRdv').innerHTML = n ? `${rdv}<small> sur ${n}</small>` : '0';
+  $('live').hidden = !waiting;
+  $('liveText').textContent = waiting ? `${waiting} appel${waiting > 1 ? 's' : ''} en cours` : '';
   $('csvBtn').disabled = n === 0;
 }
 
 $('clearBtn').addEventListener('click', () => {
-  if (busy && !confirm('Des analyses sont en cours. Vider quand même la liste ?')) return;
+  if (busy && !confirm('Des analyses sont en cours. Effacer quand même la liste ?')) return;
   queue = []; done.length = 0; $('results').innerHTML = ''; updateSummary();
   if (!busy) $('resultsSection').hidden = true;
 });
@@ -227,6 +549,7 @@ $('csvBtn').addEventListener('click', () => {
   a.download = `qualite_appels_${new Date().toISOString().slice(0, 10)}.csv`;
   a.click();
   URL.revokeObjectURL(a.href);
+  toast('Export CSV téléchargé.');
 });
 </script>
 </body>
