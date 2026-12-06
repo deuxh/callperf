@@ -184,6 +184,20 @@
   .chip { display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; padding: 3px 10px; border-radius: 99px; font-size: .75rem; font-weight: 600; letter-spacing: 0; }
   .chip.yes { background: var(--good-soft); color: var(--good); }
   .chip.no { background: var(--surface-2); color: var(--ink-2); }
+  .chip.risk { background: var(--mid-soft); color: var(--mid); }
+
+  /* Fiche rendez-vous */
+  .rdv { margin-top: 18px; border-radius: 14px; padding: 14px 16px; background: var(--good-soft); }
+  .rdv.risk { background: var(--mid-soft); }
+  .rdv-title { display: flex; align-items: center; gap: 8px; font-size: .9375rem; font-weight: 600; letter-spacing: -.015em; }
+  .rdv.ok .rdv-title { color: var(--good); }
+  .rdv.risk .rdv-title { color: var(--mid); }
+  .rdv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 16px; margin-top: 12px; }
+  .rdv-grid dt { font-size: .75rem; color: var(--ink-2); font-weight: 500; }
+  .rdv-grid dd { margin: 1px 0 0; font-size: .9375rem; font-weight: 500; color: var(--ink); }
+  .rdv-grid dd.na { color: var(--ink-3); font-weight: 400; }
+  .rdv ul { margin: 10px 0 0; padding-left: 18px; font-size: .9375rem; color: var(--ink); }
+  .rdv li + li { margin-top: 3px; }
 
   /* Anneau de score */
   .ring { position: relative; width: 68px; height: 68px; flex: none; }
@@ -241,6 +255,7 @@
     .fields.two { grid-template-columns: 1fr; }
     .crit { grid-template-columns: repeat(2, 1fr); }
     .lists { grid-template-columns: 1fr; }
+    .rdv-grid { grid-template-columns: 1fr 1fr; }
     .stat { padding: 12px 14px; }
     .stat-value { font-size: 1.375rem; }
     .result { padding: 18px; }
@@ -319,7 +334,7 @@
     <div class="stats">
       <div class="card stat"><div class="stat-label">Appels</div><div class="stat-value" id="sCount">0</div></div>
       <div class="card stat"><div class="stat-label">Note moyenne</div><div class="stat-value" id="sAvg">—</div></div>
-      <div class="card stat"><div class="stat-label">RDV pris</div><div class="stat-value" id="sRdv">0</div></div>
+      <div class="card stat"><div class="stat-label">Rendez-vous</div><div class="stat-value" id="sRdv">0</div></div>
     </div>
 
     <div class="list" id="results"></div>
@@ -491,7 +506,7 @@ function renderResult(card, d) {
       <div class="r-meta">
         <div class="r-file" title="${esc(d.fichier)}">${esc(d.fichier)}</div>
         <div class="r-agent">${esc(d.agent)}</div>
-        <span class="chip ${d.rdv_pris ? 'yes' : 'no'}">${d.rdv_pris ? '✓ RDV pris' : 'Pas de RDV'}</span>
+        ${rdvChip(d)}
       </div>
       <div class="ring ${tone(score)}" role="img" aria-label="Note ${score} sur 100">
         <svg viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="28" fill="none" stroke-width="6"/>
@@ -500,6 +515,7 @@ function renderResult(card, d) {
       </div>
     </div>
     ${d.resume ? `<p class="resume">${esc(d.resume)}</p>` : ''}
+    ${rdvPanel(d)}
     <div class="crit">
       ${crit.map(([n, v]) => `<div><div class="crit-top"><span>${n}</span><b>${esc(v)}<span style="color:var(--ink-3);font-weight:400">/20</span></b></div>
         <div class="track-line"><i data-v="${Math.max(0, Math.min(1, (Number(v) || 0) / 20))}"></i></div></div>`).join('')}
@@ -520,14 +536,41 @@ function renderResult(card, d) {
   }));
 }
 
+// ── Rendez-vous
+const rdvStatut = (d) => (d.rdv && d.rdv.statut) || (d.rdv_pris ? 'a_risque' : 'aucun');
+
+function rdvChip(d) {
+  const st = rdvStatut(d);
+  if (st === 'valide') return '<span class="chip yes">✓ RDV valide</span>';
+  if (st === 'a_risque') return '<span class="chip risk">! RDV à risque</span>';
+  return '<span class="chip no">Pas de RDV</span>';
+}
+
+function rdvPanel(d) {
+  const st = rdvStatut(d);
+  if (st === 'aucun' || !d.rdv) return '';
+  const r = d.rdv;
+  const yn = (v) => v === true ? 'Oui' : v === false ? 'Non' : null;
+  const quand = [r.date, r.heure].filter(Boolean).join(' à ') || null;
+  const fields = [['Quand', quand], ['Client', r.client], ['Produit', r.produit], ['Lieu', r.mode],
+                  ['Décideurs présents', yn(r.decideurs_presents)], ['Confirmé au client', r.confirme ? 'Oui' : 'Non']];
+  return `
+    <div class="rdv ${st === 'valide' ? 'ok' : 'risk'}">
+      <div class="rdv-title">${st === 'valide' ? 'Rendez-vous valide' : 'Rendez-vous à risque'}</div>
+      <dl class="rdv-grid">${fields.map(([k, v]) => `<div><dt>${k}</dt><dd class="${v ? '' : 'na'}">${v ? esc(v) : 'Non précisé'}</dd></div>`).join('')}</dl>
+      ${r.risques && r.risques.length ? '<ul>' + r.risques.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : ''}
+    </div>`;
+}
+
 function updateSummary() {
   const n = done.length;
   const avg = n ? Math.round(done.reduce((a, d) => a + (Number(d.score_total) || 0), 0) / n) : null;
-  const rdv = done.filter(d => d.rdv_pris).length;
+  const rdv = done.filter(d => rdvStatut(d) !== 'aucun').length;
+  const risk = done.filter(d => rdvStatut(d) === 'a_risque').length;
   const waiting = queue.length + (busy ? 1 : 0);
   $('sCount').textContent = n;
   $('sAvg').innerHTML = avg !== null ? `<span class="${tone(avg)}">${avg}</span><small> / 100</small>` : '—';
-  $('sRdv').innerHTML = n ? `${rdv}<small> sur ${n}</small>` : '0';
+  $('sRdv').innerHTML = n ? `${rdv}<small> sur ${n}${risk ? ` · ${risk} à risque` : ''}</small>` : '0';
   $('live').hidden = !waiting;
   $('liveText').textContent = waiting ? `${waiting} appel${waiting > 1 ? 's' : ''} en cours` : '';
   $('csvBtn').disabled = n === 0;
@@ -540,9 +583,16 @@ $('clearBtn').addEventListener('click', () => {
 });
 
 $('csvBtn').addEventListener('click', () => {
-  const cols = ['fichier', 'agent', 'score_total', 'intro', 'script', 'objection', 'clarte', 'closing', 'rdv_pris', 'resume', 'erreurs', 'recommandations'];
+  const statutTxt = { valide: 'valide', a_risque: 'à risque', aucun: 'aucun' };
+  const flat = (d) => ({ ...d,
+    rdv_statut: statutTxt[rdvStatut(d)], rdv_date: d.rdv?.date, rdv_heure: d.rdv?.heure, rdv_client: d.rdv?.client,
+    rdv_produit: d.rdv?.produit, rdv_lieu: d.rdv?.mode, rdv_decideurs: d.rdv?.decideurs_presents,
+    rdv_confirme: d.rdv?.confirme, rdv_risques: d.rdv?.risques });
+  const cols = ['fichier', 'agent', 'score_total', 'intro', 'script', 'objection', 'clarte', 'closing',
+                'rdv_statut', 'rdv_date', 'rdv_heure', 'rdv_client', 'rdv_produit', 'rdv_lieu', 'rdv_decideurs', 'rdv_confirme', 'rdv_risques',
+                'resume', 'erreurs', 'recommandations'];
   const cell = (v) => '"' + String(Array.isArray(v) ? v.join(' | ') : (v === true ? 'oui' : v === false ? 'non' : v ?? '')).replace(/"/g, '""') + '"';
-  const rows = [cols.join(';'), ...done.map(d => cols.map(c => cell(d[c])).join(';'))];
+  const rows = [cols.join(';'), ...done.map(flat).map(d => cols.map(c => cell(d[c])).join(';'))];
   const blob = new Blob(['﻿' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
