@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Escazú, Costa Rica · Luxury Homes, Villas &amp; Condos | Property Masters</title>
+<meta name="description" content="Luxury homes, villas and condos in Escazú, Costa Rica. Property Masters finds, designs and builds your property and guides international buyers from A to Z.">
+<meta property="og:title" content="Escazú, Costa Rica · Private Residences | Property Masters">
+<meta property="og:description" content="Above the valley, close to everything. Luxury homes in Escazú with a team that guides you from A to Z.">
+<meta property="og:image" content="img/hero.webp">
+<meta name="theme-color" content="#0E0E0E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E0E0E; --ink-2:#161513; --ivory:#F6F1EA; --sand:#EDE4D8; --stone:#8C857C;
+  --gold:#C99A5B; --gold-2:#DEB177; --gold-dark:#A87A44; --line:rgba(201,154,91,.28);
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Jost",system-ui,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-weight:300;color:var(--ink);background:var(--ivory);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1240px,90vw);margin:0 auto}
+.eyebrow{font-family:var(--sans);font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-dark);font-weight:400}
+.dark .eyebrow{color:var(--gold-2)}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(2.4rem,5vw,4.2rem)}
+h2 em,h1 em{font-style:italic;color:var(--gold)}
+.lead{font-size:clamp(1.05rem,1.4vw,1.2rem);color:#4a4540;max-width:38em}
+.dark{background:var(--ink);color:var(--ivory)}
+.dark .lead{color:#bdb5aa}
+section{padding:clamp(90px,12vw,170px) 0}
+.rule{width:56px;height:1px;background:var(--gold);margin:28px 0}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.8em;padding:1.05em 2em;font-family:var(--sans);font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;font-weight:400;border:1px solid var(--gold);transition:background .4s var(--ease),color .4s var(--ease);cursor:pointer;min-height:48px}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-gold:hover{background:var(--gold-2)}
+.btn-line{color:var(--ivory);background:transparent;border-color:rgba(246,241,234,.5)}
+.btn-line:hover{background:var(--ivory);color:var(--ink)}
+.btn-ink{color:var(--ink);background:transparent;border-color:var(--ink)}
+.btn-ink:hover{background:var(--ink);color:var(--ivory)}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .5s var(--ease),padding .5s var(--ease);padding:26px 0}
+header.solid{background:rgba(14,14,14,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:14px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand img{height:44px;width:auto}
+.menu{display:flex;gap:28px;align-items:center;white-space:nowrap}
+.menu a{color:var(--ivory);font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;font-weight:400;opacity:.85;transition:opacity .3s}
+.menu a:hover{opacity:1;color:var(--gold-2)}
+.tools{display:flex;align-items:center;gap:18px}
+.lang{display:flex;gap:2px;border:1px solid rgba(246,241,234,.25)}
+.lang button{background:none;border:0;color:var(--ivory);font:400 .7rem var(--sans);letter-spacing:.15em;padding:8px 10px;cursor:pointer;opacity:.6;min-height:36px}
+.lang button[aria-pressed="true"]{opacity:1;background:var(--gold);color:var(--ink)}
+.burger{display:none;background:none;border:0;color:var(--ivory);width:44px;height:44px;cursor:pointer}
+.burger span{display:block;width:24px;height:1px;background:currentColor;margin:6px auto}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--ivory);padding:140px 0 clamp(50px,7vh,90px);overflow:hidden}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero picture img{transform:scale(1.08);animation:drift 18s var(--ease) forwards}
+@keyframes drift{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,14,14,.7) 0%,rgba(14,14,14,.35) 45%,rgba(14,14,14,0) 70%),linear-gradient(180deg,rgba(14,14,14,.55) 0%,rgba(14,14,14,.1) 30%,rgba(14,14,14,.3) 60%,rgba(14,14,14,.9) 100%)}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-size:clamp(2.8rem,6vw,5.8rem);max-width:13ch;margin:18px 0 24px}
+.hero p{font-size:clamp(1.05rem,1.5vw,1.25rem);max-width:34em;color:#e6dfd5}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.hero .meta{display:flex;gap:clamp(24px,5vw,70px);margin-top:54px;padding-top:28px;border-top:1px solid rgba(246,241,234,.2);flex-wrap:wrap}
+.hero .meta b{display:block;font-family:var(--serif);font-weight:300;font-size:2rem;color:var(--gold-2);line-height:1}
+.hero .meta span{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#cfc7bc}
+
+/* intro */
+.intro .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(40px,7vw,120px);align-items:center}
+.intro blockquote{font-family:var(--serif);font-size:clamp(1.8rem,3.2vw,2.8rem);font-weight:300;line-height:1.25}
+.intro blockquote em{color:var(--gold-dark)}
+.intro .img{aspect-ratio:4/5;overflow:hidden}
+.intro .img img{width:100%;height:100%;object-fit:cover}
+
+/* why costa rica */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);margin-top:80px;border-top:1px solid var(--line)}
+.pillar{padding:46px 40px 46px 0;border-bottom:1px solid var(--line)}
+.pillar:not(:nth-child(3n)){border-right:1px solid var(--line)}
+.pillar:not(:nth-child(3n+1)){padding-left:40px}
+.pillar .num{font-family:var(--serif);font-size:3.4rem;color:var(--gold-2);line-height:1;font-weight:300}
+.pillar h3{font-size:1.6rem;margin:16px 0 10px;color:var(--ivory)}
+.pillar p{color:#b3aba0;font-size:.98rem}
+.note{font-size:.8rem;color:var(--stone);margin-top:36px;max-width:60em}
+
+/* escazu */
+.escazu .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,7vw,110px);align-items:start}
+.escazu .photo{position:sticky;top:110px;aspect-ratio:3/4;overflow:hidden}
+.escazu .photo img{width:100%;height:100%;object-fit:cover}
+.dist{margin:46px 0;border-top:1px solid var(--line)}
+.dist li{list-style:none;display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.dist li b{font-family:var(--serif);font-weight:400;font-size:1.5rem;color:var(--gold-dark);white-space:nowrap}
+.life{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:20px}
+.life h3{font-size:1.45rem;margin-bottom:6px}
+.life p{font-size:.95rem;color:#5b554e}
+
+/* residences */
+.res-head{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap}
+.villa{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;margin-top:70px}
+.villa.rev{grid-template-columns:1fr 1.6fr}
+.villa.rev .big{order:2}
+.villa figure{position:relative;overflow:hidden;cursor:zoom-in;background:#222}
+.villa figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.villa figure:hover img{transform:scale(1.04)}
+.villa .big{aspect-ratio:3/2}
+.villa .side{display:grid;grid-template-rows:1fr auto;gap:18px}
+.villa .side figure{aspect-ratio:3/2}
+.villa .card{padding:34px;background:var(--ink-2);color:var(--ivory)}
+.villa .card h3{font-size:2rem;margin:8px 0 10px}
+.villa .card p{color:#b3aba0;font-size:.95rem}
+.villa .card .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.villa .card .tags span{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--line);padding:6px 10px;color:var(--gold-2)}
+figcaption{position:absolute;left:18px;bottom:14px;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+
+/* profiles */
+.profiles{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);margin-top:70px;border:1px solid var(--line)}
+.profile{background:var(--ivory);padding:40px 30px;display:flex;flex-direction:column;gap:14px;transition:background .4s var(--ease)}
+.profile:hover{background:var(--sand)}
+.profile .i{font-family:var(--serif);font-style:italic;color:var(--gold-dark);font-size:1.1rem}
+.profile h3{font-size:1.6rem}
+.profile p{font-size:.95rem;color:#5b554e;flex:1}
+.profile a{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dark);font-weight:400}
+
+.build{background:var(--sand)}
+.build .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,110px);align-items:center}
+.build .img{aspect-ratio:4/5;overflow:hidden;position:relative}
+.build .img img{width:100%;height:100%;object-fit:cover}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:40px 0}
+.types div{background:var(--ivory);padding:24px 20px}
+.types h3{font-size:1.35rem}
+.types p{font-size:.85rem;color:#5b554e;margin-top:4px}
+.bsteps{list-style:none;counter-reset:b;margin-top:10px}
+.bsteps li{counter-increment:b;display:grid;grid-template-columns:44px 1fr;padding:14px 0;border-bottom:1px solid var(--line);font-size:.97rem;color:#4a4540}
+.bsteps li::before{content:"0" counter(b);font-family:var(--serif);color:var(--gold-dark);font-size:1.15rem}
+.bsteps b{font-weight:400;color:var(--ink)}
+/* method */
+.method .head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end}
+.steps{margin-top:80px;display:grid;grid-template-columns:repeat(3,1fr);gap:56px 50px;counter-reset:s}
+.step{position:relative;padding-top:30px;border-top:1px solid var(--line)}
+.step .k{font-family:var(--serif);font-size:1rem;color:var(--gold-2);letter-spacing:.1em}
+.step h3{font-size:1.65rem;margin:10px 0 12px;color:var(--ivory)}
+.step p{font-size:.95rem;color:#b3aba0}
+.step ul{margin-top:12px;list-style:none}
+.step li{font-size:.88rem;color:#cfc7bc;padding:3px 0 3px 18px;position:relative}
+.step li::before{content:"";position:absolute;left:0;top:.85em;width:8px;height:1px;background:var(--gold)}
+.promise{margin-top:110px;display:grid;grid-template-columns:repeat(4,1fr);gap:30px;padding-top:60px;border-top:1px solid var(--line)}
+.promise h4{font-family:var(--serif);font-weight:400;font-size:1.35rem;color:var(--gold-2);margin-bottom:8px}
+.promise p{font-size:.92rem;color:#b3aba0}
+
+/* abroad + faq */
+.abroad .grid{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(40px,7vw,110px)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:26px 40px 26px 0;font-family:var(--serif);font-size:1.45rem;position:relative;line-height:1.3}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:22px;font-family:var(--sans);font-weight:300;font-size:1.6rem;color:var(--gold-dark);transition:transform .4s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 28px;color:#5b554e;font-size:.98rem;max-width:44em}
+
+/* contact */
+.contact{position:relative;overflow:hidden}
+.contact .bg{position:absolute;inset:0;opacity:.22}
+.contact .bg img{width:100%;height:100%;object-fit:cover}
+.contact .wrap{position:relative;display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(40px,7vw,110px)}
+.contact h2{margin:18px 0 22px}
+.direct{margin-top:40px;display:grid;gap:14px}
+.direct a{display:flex;gap:14px;align-items:center;font-size:1.05rem;color:var(--ivory)}
+.direct a span{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-2);width:90px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:22px 24px;background:rgba(14,14,14,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:clamp(28px,4vw,50px);border:1px solid var(--line)}
+form .full{grid-column:1/-1}
+label{display:block;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-2);margin-bottom:8px}
+input,select,textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(246,241,234,.3);color:var(--ivory);font:300 16px var(--sans);padding:10px 0;outline:none;border-radius:0;-webkit-appearance:none;appearance:none}
+select option{color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+textarea{resize:vertical;min-height:90px}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.form-foot small{color:#9c948a;font-size:.78rem;max-width:26em}
+
+footer{background:#080808;color:#9c948a;padding:70px 0 40px;font-size:.85rem}
+footer .top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:center;padding-bottom:40px;border-bottom:1px solid rgba(201,154,91,.18)}
+footer .brand img{height:52px}
+footer .links{display:flex;gap:26px;flex-wrap:wrap}
+footer .links a:hover{color:var(--gold-2)}
+footer .legal{padding-top:30px;font-size:.75rem;line-height:1.7;max-width:70em}
+
+.wa{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .3s var(--ease)}
+.wa:hover{transform:scale(1.06)}
+.wa svg{width:28px;height:28px;fill:var(--ink)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(8,8,8,.94);z-index:100;display:none;align-items:center;justify-content:center;padding:4vw}
+.lb.open{display:flex}
+.lb img{max-height:88vh;width:auto;max-width:100%}
+.lb button{position:absolute;top:18px;right:22px;background:none;border:0;color:var(--ivory);font-size:2.4rem;font-weight:200;cursor:pointer;width:48px;height:48px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero picture img{animation:none;transform:none}html{scroll-behavior:auto}}
+
+@media (max-width:1320px){
+  .menu{display:none}
+  .burger{display:block}
+  header.open .menu{display:flex;position:fixed;inset:0;background:var(--ink);flex-direction:column;justify-content:center;gap:30px;z-index:-1}
+  header.open .menu a{font-size:1rem}
+}
+@media (max-width:1080px){
+  .pillars{grid-template-columns:1fr 1fr}
+  .pillar,.pillar:not(:nth-child(3n+1)){padding:36px 28px 36px 0;border-right:0}
+  .pillar:nth-child(odd){border-right:1px solid var(--line)}
+  .pillar:nth-child(even){padding-left:28px}
+  .profiles{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .promise{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .build .grid,.types{grid-template-columns:1fr}
+  .build .img{aspect-ratio:4/3;order:-1}
+  body{font-size:16px}
+  .brand img{height:36px}
+  .intro .grid,.escazu .grid,.method .head,.abroad .grid,.contact .wrap,.villa,.villa.rev{grid-template-columns:1fr}
+  .villa.rev .big{order:0}
+  .escazu .photo{position:relative;top:0;aspect-ratio:4/3}
+  .pillars,.profiles,.steps,.promise,.life{grid-template-columns:1fr}
+  .pillar,.pillar:nth-child(even),.pillar:nth-child(odd){padding:32px 0;border-right:0}
+  form{grid-template-columns:1fr}
+  .hero .meta{margin-top:46px}
+  .lang button{padding:8px 7px}
+}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#" aria-label="Property Masters"><img src="img/logo.png" alt="Property Masters" width="900" height="507"></a>
+    <nav class="menu" aria-label="Main">
+      <a href="#costa-rica" data-i="nav1">Why Costa Rica</a>
+      <a href="#escazu" data-i="nav2">Escazú</a>
+      <a href="#residences" data-i="nav3">Residences</a>
+      <a href="#build" data-i="nav7">We build</a>
+      <a href="#method" data-i="nav4">Our method</a>
+      <a href="#faq" data-i="nav5">Buying from abroad</a>
+      <a href="#contact" data-i="nav6">Contact</a>
+    </nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="en" aria-pressed="true">EN</button>
+        <button type="button" data-l="fr" aria-pressed="false">FR</button>
+        <button type="button" data-l="es" aria-pressed="false">ES</button>
+      </div>
+      <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" aria-label="Escazú">
+  <picture>
+    <source media="(max-width:760px)" srcset="img/hero-sm.webp">
+    <img src="img/hero.webp" alt="Hillside villa with infinity pool overlooking the Central Valley at dusk" fetchpriority="high">
+  </picture>
+  <div class="wrap">
+    <p class="eyebrow" data-i="h_eyebrow">Escazú · Costa Rica · Luxury real estate &amp; construction</p>
+    <h1 data-i="h_title">The valley <em>at your feet.</em> The world within reach.</h1>
+    <p data-i="h_text">Wake up above the lights of San José, in eternal spring, twenty minutes from an international airport. In Escazú, the most sought-after address in Costa Rica, we find, or build, the home that matches the life you are imagining.</p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="#contact" data-i="h_cta1">Request a private selection</a>
+      <a class="btn btn-line" href="#residences" data-i="h_cta2">Discover the residences</a>
+    </div>
+    <div class="meta">
+      <div><b>≈ 22°C</b><span data-i="m1">Spring all year</span></div>
+      <div><b>20 min</b><span data-i="m2">From San José</span></div>
+      <div><b data-i="m4b">Find · Build</b><span data-i="m4">Villas, homes, condos</span></div>
+      <div><b>A → Z</b><span data-i="m3">One team, every step</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="wrap grid">
+    <div class="rv">
+      <p class="eyebrow" data-i="i_eyebrow">An invitation</p>
+      <div class="rule"></div>
+      <blockquote data-i="i_quote">Picture your morning coffee on the terrace, the mountains still in the mist, <em>and nothing left to worry about.</em></blockquote>
+      <div class="rule"></div>
+      <p class="lead" data-i="i_text">A second home, a new life or a lasting investment: buying abroad should feel like a pleasure, not a risk. Property Masters accompanies families and investors from every continent, with discretion, local expertise, our own construction company and a single point of contact from the first call to the day you receive the keys, and long after.</p>
+    </div>
+    <div class="img rv"><img src="img/hills-int.webp" alt="Bright living room opening onto tropical gardens" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- WHY COSTA RICA -->
+<section class="dark" id="costa-rica">
+  <div class="wrap">
+    <p class="eyebrow rv" data-i="cr_eyebrow">Why Costa Rica</p>
+    <h2 class="rv" style="margin-top:18px;max-width:16ch" data-i="cr_title">A country people <em>choose</em> for life.</h2>
+    <p class="lead rv" style="margin-top:26px" data-i="cr_text">Costa Rica combines what rarely comes together: political stability, protected nature, quality healthcare and a welcoming attitude toward foreign owners.</p>
+    <div class="pillars">
+      <div class="pillar rv"><div class="num">1948</div><h3 data-i="p1t">Stability</h3><p data-i="p1">One of the oldest democracies in the Americas, which abolished its army in 1948 and invested in education and health instead.</p></div>
+      <div class="pillar rv"><div class="num" data-i="p2n">Same rights</div><h3 data-i="p2t">Secure ownership</h3><p data-i="p2">Foreigners can own property in their own name with the same rights as Costa Ricans, recorded in the National Registry. No residency is required to buy.</p></div>
+      <div class="pillar rv"><div class="num">$150k</div><h3 data-i="p3t">A path to residency</h3><p data-i="p3">A property investment from USD 150,000 can support an application for investor residency for you and your family.</p></div>
+      <div class="pillar rv"><div class="num">0.25%</div><h3 data-i="p4t">Light taxation</h3><p data-i="p4">Annual municipal property tax of 0.25% of the registered value, plus a progressive luxury-home tax only above a set construction value.</p></div>
+      <div class="pillar rv"><div class="num">≈ 5%</div><h3 data-i="p5t">Nature in abundance</h3><p data-i="p5">About 5% of the world's biodiversity and an electricity grid powered almost entirely by renewable sources.</p></div>
+      <div class="pillar rv"><div class="num">Pura vida</div><h3 data-i="p6t">A way of living</h3><p data-i="p6">Home to one of the world's Blue Zones, known for longevity. Here, quality of life is not a slogan, it is the culture.</p></div>
+    </div>
+    <p class="note" data-i="cr_note">Figures are indicative and subject to change. Residency thresholds and taxes are confirmed case by case with independent legal counsel during your purchase.</p>
+  </div>
+</section>
+
+<!-- ESCAZU -->
+<section class="escazu" id="escazu">
+  <div class="wrap grid">
+    <div class="rv">
+      <p class="eyebrow" data-i="e_eyebrow">Why Escazú</p>
+      <h2 style="margin-top:18px" data-i="e_title">The hills <em>everyone</em> wants to live on.</h2>
+      <p class="lead" style="margin-top:26px" data-i="e_text">Perched on the western slopes of the Central Valley, Escazú is home to diplomats, executives and international families. Gated estates, views over the city, cool evenings and every service at your doorstep: the comfort of a capital, with the calm of the mountains.</p>
+      <ul class="dist">
+        <li><span data-i="d1">Downtown San José</span><b>≈ 20 min</b></li>
+        <li><span data-i="d2">Juan Santamaría International Airport (SJO)</span><b>≈ 30 min</b></li>
+        <li><span data-i="d3">Pacific beaches</span><b>≈ 1 h 15</b></li>
+        <li><span data-i="d4">International schools, private hospital, fine dining</span><b data-i="d4b">On site</b></li>
+      </ul>
+      <div class="life">
+        <div><h3 data-i="l1t">Families</h3><p data-i="l1">Some of the country's most renowned bilingual and international schools are in and around Escazú.</p></div>
+        <div><h3 data-i="l2t">Health</h3><p data-i="l2">Internationally accredited private hospital care, minutes from home.</p></div>
+        <div><h3 data-i="l3t">Connected</h3><p data-i="l3">Direct flights to North America and Europe, fibre internet, a perfect base for working remotely.</p></div>
+        <div><h3 data-i="l4t">Art of living</h3><p data-i="l4">Restaurants, boutiques, golf and hiking trails in the Escazú hills, all within a few minutes.</p></div>
+      </div>
+    </div>
+    <div class="photo rv"><img src="img/patio-ext.webp" alt="Courtyard villa with reflecting pool at sunset" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- RESIDENCES -->
+<section class="dark" id="residences" style="padding-bottom:clamp(60px,8vw,110px)">
+  <div class="wrap">
+    <div class="res-head">
+      <div class="rv">
+        <p class="eyebrow" data-i="r_eyebrow">Signature residences</p>
+        <h2 style="margin-top:18px;max-width:14ch" data-i="r_title">Inside and out, <em>a life to imagine.</em></h2>
+      </div>
+      <p class="lead rv" style="max-width:30em" data-i="r_text">Each home we present is visited and assessed by our team. Here are two architectural moods that inspire the properties we look for for our clients.</p>
+    </div>
+
+    <div class="villa rv">
+      <figure class="big"><img src="img/hills-ext.webp" alt="Hillside villa with pool and covered terrace" loading="lazy"><figcaption data-i="v1c1">Exterior · The terrace</figcaption></figure>
+      <div class="side">
+        <figure><img src="img/hills-int.webp" alt="Living room opening onto the garden" loading="lazy"><figcaption data-i="v1c2">Interior · The living room</figcaption></figure>
+        <div class="card">
+          <p class="eyebrow" data-i="v1e">Hillside villa</p>
+          <h3 data-i="v1t">Villa des Collines</h3>
+          <p data-i="v1">Stone, wood and glass, an infinity pool facing the valley, living spaces that flow onto the terrace.</p>
+          <div class="tags"><span data-i="tg1">Valley view</span><span data-i="tg2">Infinity pool</span><span data-i="tg3">Gated estate</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="villa rev rv">
+      <figure class="big"><img src="img/patio-ext.webp" alt="Courtyard villa around a pool" loading="lazy"><figcaption data-i="v2c1">Exterior · The patio</figcaption></figure>
+      <div class="side">
+        <figure><img src="img/patio-int.webp" alt="Dining room with warm lighting" loading="lazy"><figcaption data-i="v2c2">Interior · The dining room</figcaption></figure>
+        <div class="card">
+          <p class="eyebrow" data-i="v2e">Courtyard villa</p>
+          <h3 data-i="v2t">Villa du Patio</h3>
+          <p data-i="v2">A private world arranged around water and tropical gardens, designed for long evenings and gatherings.</p>
+          <div class="tags"><span data-i="tg4">Total privacy</span><span data-i="tg5">Tropical garden</span><span data-i="tg6">Indoor–outdoor living</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILES -->
+<section style="padding-top:clamp(80px,10vw,140px)">
+  <div class="wrap">
+    <p class="eyebrow rv" data-i="pr_eyebrow">Your project</p>
+    <h2 class="rv" style="margin-top:18px;max-width:18ch" data-i="pr_title">How would you like to <em>live</em> Escazú?</h2>
+    <div class="profiles">
+      <div class="profile rv"><span class="i">i.</span><h3 data-i="pf1t">A second home</h3><p data-i="pf1">For long stays in the sun, with a home that is looked after while you are away.</p><a href="#contact" data-p="second" data-i="pf_cta">Talk to us →</a></div>
+      <div class="profile rv"><span class="i">ii.</span><h3 data-i="pf2t">A new life</h3><p data-i="pf2">Moving with your family: schools, commute, healthcare, residency. We think of everything with you.</p><a href="#contact" data-p="relocation" data-i="pf_cta">Talk to us →</a></div>
+      <div class="profile rv"><span class="i">iii.</span><h3 data-i="pf3t">An investment</h3><p data-i="pf3">Capital preservation, rental income, residency: we analyse each property for its real potential.</p><a href="#contact" data-p="investment" data-i="pf_cta">Talk to us →</a></div>
+      <div class="profile rv"><span class="i">iv.</span><h3 data-i="pf4t">A home built for you</h3><p data-i="pf4">Your land, your plans, your materials. We design and build your villa or condo to measure, turnkey.</p><a href="#build" data-i="pf_cta">Talk to us →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUILD -->
+<section class="build" id="build">
+  <div class="wrap grid">
+    <div class="img rv"><img src="img/hills-ext.webp" alt="Contemporary stone and wood villa with pool" loading="lazy"></div>
+    <div class="rv">
+      <p class="eyebrow" data-i="b_eyebrow">Property Masters Construction</p>
+      <h2 style="margin-top:18px" data-i="b_title">We don't only find your home. <em>We build it.</em></h2>
+      <p class="lead" style="margin-top:24px" data-i="b_text">Property Masters is also a construction company dedicated to luxury homes, villas and condominiums. One team designs, builds and delivers, so your project keeps a single vision, a single budget and a single person accountable.</p>
+      <div class="types">
+        <div><h3 data-i="bt1">Villas</h3><p data-i="bt1p">Custom-designed, on your land or ours</p></div>
+        <div><h3 data-i="bt2">Luxury homes</h3><p data-i="bt2p">Contemporary family residences</p></div>
+        <div><h3 data-i="bt3">Condominiums</h3><p data-i="bt3p">Boutique developments with premium finishes</p></div>
+      </div>
+      <ol class="bsteps">
+        <li><span data-i="bs1"><b>Land.</b> We find and verify the right lot: view, access, soil, zoning.</span></li>
+        <li><span data-i="bs2"><b>Design.</b> Architecture adapted to the climate and the slope, inside–outside living, natural materials.</span></li>
+        <li><span data-i="bs3"><b>Permits.</b> We handle plans and approvals with the professional college and the municipality.</span></li>
+        <li><span data-i="bs4"><b>Construction.</b> On-site supervision, quality control, and photo and video updates wherever you live.</span></li>
+        <li><span data-i="bs5"><b>Delivery.</b> Turnkey: furnished, landscaped, ready to live in or to rent.</span></li>
+      </ol>
+      <a class="btn btn-ink" style="margin-top:36px" href="#contact" data-p="build" data-i="b_cta">Discuss a construction project</a>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section class="dark method" id="method">
+  <div class="wrap">
+    <div class="head">
+      <div class="rv">
+        <p class="eyebrow" data-i="mt_eyebrow">Why buy with Property Masters</p>
+        <h2 style="margin-top:18px" data-i="mt_title">From A to Z, <em>you are never alone.</em></h2>
+      </div>
+      <p class="lead rv" data-i="mt_text">Buying in another country means another language, other laws, other habits. Our experienced team knows the market, the neighbourhoods and the right people, and as builders we know what lies behind every wall. One dedicated advisor follows your project from beginning to end.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><span class="k">A</span><h3 data-i="s1t">Listening</h3><p data-i="s1">A private call to understand your life, your budget and your timing, wherever you are in the world.</p></div>
+      <div class="step rv"><span class="k">B</span><h3 data-i="s2t">Curated selection</h3><p data-i="s2">Only properties we have visited ourselves, including off-market opportunities, with honest notes on each.</p><ul><li data-i="s2a">Detailed live video tours</li><li data-i="s2b">Neighbourhood and price analysis</li></ul></div>
+      <div class="step rv"><span class="k">C</span><h3 data-i="s3t">Your visit</h3><p data-i="s3">A tailored itinerary: airport welcome, private driver, visits, and time to feel the neighbourhood.</p></div>
+      <div class="step rv"><span class="k">D</span><h3 data-i="s4t">Security</h3><p data-i="s4">We work alongside independent lawyers and notaries so every step is verified.</p><ul><li data-i="s4a">Title check at the National Registry</li><li data-i="s4b">Liens, permits and HOA review</li><li data-i="s4c">Funds held in escrow</li></ul></div>
+      <div class="step rv"><span class="k">E</span><h3 data-i="s5t">Negotiation &amp; closing</h3><p data-i="s5">We negotiate in your interest and coordinate the signing, in person or remotely by power of attorney.</p></div>
+      <div class="step rv"><span class="k">Z</span><h3 data-i="s6t">After the keys</h3><p data-i="s6">Our partners take over what comes next, coordinated by us.</p><ul><li data-i="s6a">Residency and bank account</li><li data-i="s6b">Interior design, furnishing, renovation by our construction team</li><li data-i="s6c">Property management and rentals</li></ul></div>
+    </div>
+    <div class="promise">
+      <div class="rv"><h4 data-i="pm1t">Experience</h4><p data-i="pm1">A team rooted in Costa Rica that knows every street and every building.</p></div>
+      <div class="rv"><h4 data-i="pm2t">Transparency</h4><p data-i="pm2">Every cost explained before you commit. No surprises.</p></div>
+      <div class="rv"><h4 data-i="pm3t">Discretion</h4><p data-i="pm3">Your project, your budget and your identity remain confidential.</p></div>
+      <div class="rv"><h4 data-i="pm4t">Your language</h4><p data-i="pm4">We work with you in English, French and Spanish.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABROAD / FAQ -->
+<section class="abroad" id="faq">
+  <div class="wrap grid">
+    <div class="rv">
+      <p class="eyebrow" data-i="f_eyebrow">Buying from abroad</p>
+      <h2 style="margin-top:18px" data-i="f_title">From Toronto, Paris, Dubai or New York, <em>it is simple.</em></h2>
+      <p class="lead" style="margin-top:26px" data-i="f_text">Most of our clients start their search from home. Here are the questions they ask us most often.</p>
+      <a class="btn btn-ink" style="margin-top:36px" href="#contact" data-i="f_cta">Ask your question</a>
+    </div>
+    <div class="faq rv">
+      <details open><summary data-i="q1">Can a foreigner really own property in Costa Rica?</summary><p data-i="a1">Yes. Outside the coastal maritime zone, which does not concern Escazú, foreigners have the same ownership rights as Costa Rican citizens. Property can be held in your own name or through a local company, depending on your tax and estate planning.</p></details>
+      <details><summary data-i="q2">Can I see a property before I travel?</summary><p data-i="a2">Of course. We organise live video tours and show you exactly what matters to you: the view, the light, the finishes, the street, the neighbourhood at night.</p></details>
+      <details><summary data-i="q3">Can I buy without being present?</summary><p data-i="a3">Yes. With a power of attorney prepared by a lawyer, the purchase can be completed remotely. Funds are held in escrow until the transfer is registered.</p></details>
+      <details><summary data-i="q4">In which currency are prices quoted?</summary><p data-i="a4">Luxury properties are generally listed in US dollars. Share your budget in your own currency (EUR, CAD, GBP, CHF…) and we will convert and compare for you, including exchange and transfer costs.</p></details>
+      <details><summary data-i="q5">Does buying give me residency?</summary><p data-i="a5">Not automatically, but a qualifying property investment can support an investor residency application. Other routes exist for retirees, people with stable income and remote workers. We connect you with specialised immigration lawyers.</p></details>
+      <details><summary data-i="q6">What are the costs on top of the price?</summary><p data-i="a6">Plan for transfer tax, registration and notary fees, which together usually represent a few percent of the price. We give you a detailed estimate before any offer.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="dark contact" id="contact">
+  <div class="bg"><img src="img/patio-int.webp" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow" data-i="c_eyebrow">Private consultation</p>
+      <h2 data-i="c_title">Let's talk about <em>your</em> Escazú.</h2>
+      <p class="lead" data-i="c_text">Tell us about your project. Within 24 hours, an advisor will contact you with a first selection tailored to you. No commitment, complete discretion.</p>
+      <div class="direct">
+        <a href="https://wa.me/50670101234" target="_blank" rel="noopener"><span>WhatsApp</span>+506 7010 1234</a>
+        <a href="tel:+50670101234"><span data-i="c_phone">Phone</span>+506 7010 1234</a>
+        <a href="mailto:hello@propertymasters.cr"><span>Email</span>hello@propertymasters.cr</a>
+      </div>
+    </div>
+    <form class="rv" id="lead" novalidate>
+      <div><label for="f-name" data-i="fl_name">Full name</label><input id="f-name" name="name" autocomplete="name" required></div>
+      <div><label for="f-mail" data-i="fl_mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
+      <div><label for="f-tel" data-i="fl_tel">Phone / WhatsApp</label><input id="f-tel" name="phone" type="tel" autocomplete="tel"></div>
+      <div><label for="f-country" data-i="fl_country">Country of residence</label><input id="f-country" name="country" autocomplete="country-name"></div>
+      <div><label for="f-proj" data-i="fl_proj">Your project</label>
+        <select id="f-proj" name="project">
+          <option value="second" data-i="o1">A second home</option>
+          <option value="relocation" data-i="o2">Moving to Costa Rica</option>
+          <option value="investment" data-i="o3">An investment</option>
+          <option value="condo" data-i="o4">A condo / pied-à-terre</option>
+          <option value="build" data-i="o5">Build a custom villa, home or condo</option>
+        </select></div>
+      <div><label for="f-budget" data-i="fl_budget">Budget (USD)</label>
+        <select id="f-budget" name="budget">
+          <option>$300k – $600k</option><option>$600k – $1M</option><option>$1M – $2M</option><option>$2M +</option>
+        </select></div>
+      <div class="full"><label for="f-msg" data-i="fl_msg">What matters most to you</label><textarea id="f-msg" name="message"></textarea></div>
+      <div class="full form-foot">
+        <small data-i="fl_note">Your information stays confidential and is only used to answer your request.</small>
+        <button class="btn btn-gold" type="submit" data-i="fl_send">Send my request</button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="#"><img src="img/logo.png" alt="Property Masters" loading="lazy"></a>
+      <div class="links">
+        <a href="#costa-rica" data-i="nav1">Why Costa Rica</a><a href="#escazu">Escazú</a><a href="#build" data-i="nav7">We build</a><a href="#method" data-i="nav4">Our method</a><a href="#contact" data-i="nav6">Contact</a>
+      </div>
+    </div>
+    <p class="legal" data-i="legal">© Property Masters · Costa Rica. The residence images on this page are AI-generated architectural illustrations and do not show specific properties for sale. Legal and tax information is provided for general guidance only and must be confirmed with independent counsel.</p>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/50670101234" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.8 13.8 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.5-8.5z"/></svg></a>
+
+<div class="lb" role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Close">×</button><img alt=""></div>
+
+<script>
+const T={
+fr:{
+nav7:"Construction",m4b:"Trouver · Bâtir",m4:"Villas, maisons, condos",
+b_eyebrow:"Property Masters Construction",b_title:"Nous ne trouvons pas seulement votre maison. <em>Nous la construisons.</em>",
+b_text:"Property Masters est aussi une compagnie de construction dédiée aux maisons, villas et condos de luxe. Une seule équipe conçoit, construit et livre : votre projet garde une seule vision, un seul budget et un seul responsable.",
+bt1:"Villas",bt1p:"Sur mesure, sur votre terrain ou le nôtre",bt2:"Maisons de luxe",bt2p:"Résidences familiales contemporaines",bt3:"Condos",bt3p:"Petits projets aux finitions haut de gamme",
+bs1:"<b>Le terrain.</b> Nous trouvons et vérifions le bon lot : vue, accès, sol, zonage.",
+bs2:"<b>La conception.</b> Une architecture adaptée au climat et à la pente, ouverte sur l'extérieur, en matériaux naturels.",
+bs3:"<b>Les permis.</b> Nous gérons plans et approbations auprès du collège professionnel et de la municipalité.",
+bs4:"<b>La construction.</b> Supervision sur le chantier, contrôle de qualité, et suivi en photos et vidéos où que vous viviez.",
+bs5:"<b>La livraison.</b> Clés en main : meublée, aménagée, prête à habiter ou à louer.",
+b_cta:"Parler d'un projet de construction",o5:"Construire une villa, maison ou condo sur mesure",
+nav1:"Pourquoi le Costa Rica",nav2:"Escazú",nav3:"Résidences",nav4:"Notre méthode",nav5:"Acheter de l'étranger",nav6:"Contact",
+h_eyebrow:"Escazú · Costa Rica · Immobilier et construction de luxe",
+h_title:"La vallée <em>à vos pieds.</em> Le monde à portée de main.",
+h_text:"Réveillez-vous au-dessus des lumières de San José, dans un printemps éternel, à vingt minutes d'un aéroport international. À Escazú, l'adresse la plus recherchée du Costa Rica, nous trouvons, ou construisons, la maison qui correspond à la vie que vous imaginez.",
+h_cta1:"Recevoir une sélection privée",h_cta2:"Découvrir les résidences",
+m1:"Le printemps toute l'année",m2:"De San José",m3:"Une équipe, chaque étape",
+i_eyebrow:"Une invitation",
+i_quote:"Imaginez votre café du matin sur la terrasse, les montagnes encore dans la brume, <em>et plus rien à gérer.</em>",
+i_text:"Résidence secondaire, nouvelle vie ou placement durable : acheter à l'étranger doit être un plaisir, pas un risque. Property Masters accompagne des familles et des investisseurs de tous les continents, avec discrétion, une expertise locale, notre propre compagnie de construction et un seul interlocuteur, du premier appel jusqu'à la remise des clés, et bien après.",
+cr_eyebrow:"Pourquoi le Costa Rica",cr_title:"Un pays que l'on <em>choisit</em> pour la vie.",
+cr_text:"Le Costa Rica réunit ce qui se trouve rarement ensemble : stabilité politique, nature protégée, santé de qualité et un accueil ouvert aux propriétaires étrangers.",
+p1t:"Stabilité",p1:"L'une des plus anciennes démocraties des Amériques, qui a aboli son armée en 1948 pour investir dans l'éducation et la santé.",
+p2n:"Mêmes droits",p2t:"Propriété sécurisée",p2:"Les étrangers peuvent posséder un bien en leur nom, avec les mêmes droits que les Costaricains, inscrit au Registre national. Aucune résidence n'est exigée pour acheter.",
+p3t:"Un chemin vers la résidence",p3:"Un investissement immobilier à partir de 150 000 USD peut appuyer une demande de résidence d'investisseur pour vous et votre famille.",
+p4t:"Une fiscalité légère",p4:"Taxe foncière municipale annuelle de 0,25 % de la valeur enregistrée, plus une taxe progressive sur les maisons de luxe seulement au-delà d'une certaine valeur de construction.",
+p5t:"Une nature généreuse",p5:"Environ 5 % de la biodiversité mondiale et une électricité produite presque entièrement à partir de sources renouvelables.",
+p6t:"Un art de vivre",p6:"Le pays abrite l'une des Zones bleues du monde, réputées pour leur longévité. Ici, la qualité de vie n'est pas un slogan, c'est une culture.",
+cr_note:"Chiffres indicatifs, susceptibles d'évoluer. Les seuils de résidence et la fiscalité sont confirmés au cas par cas avec un avocat indépendant lors de votre achat.",
+e_eyebrow:"Pourquoi Escazú",e_title:"Les collines où <em>tout le monde</em> veut vivre.",
+e_text:"Posée sur les pentes ouest de la Vallée centrale, Escazú accueille diplomates, dirigeants et familles internationales. Domaines privés, vues sur la ville, soirées fraîches et tous les services à votre porte : le confort d'une capitale, avec le calme de la montagne.",
+d1:"Centre de San José",d2:"Aéroport international Juan Santamaría (SJO)",d3:"Plages du Pacifique",d4:"Écoles internationales, hôpital privé, gastronomie",d4b:"Sur place",
+l1t:"Familles",l1:"Plusieurs des écoles bilingues et internationales les plus réputées du pays se trouvent à Escazú et autour.",
+l2t:"Santé",l2:"Des soins privés accrédités à l'international, à quelques minutes de chez vous.",
+l3t:"Connectée",l3:"Vols directs vers l'Amérique du Nord et l'Europe, internet par fibre : une base idéale pour travailler à distance.",
+l4t:"Art de vivre",l4:"Restaurants, boutiques, golf et sentiers de randonnée dans les collines d'Escazú, à quelques minutes.",
+r_eyebrow:"Résidences d'exception",r_title:"Dedans comme dehors, <em>une vie à imaginer.</em>",
+r_text:"Chaque bien que nous présentons est visité et évalué par notre équipe. Voici deux ambiances architecturales qui inspirent les propriétés que nous recherchons pour nos clients.",
+v1c1:"Extérieur · La terrasse",v1c2:"Intérieur · Le salon",v1e:"Villa à flanc de colline",v1t:"La Villa des Collines",
+v1:"Pierre, bois et verre, une piscine à débordement face à la vallée, des pièces de vie qui s'ouvrent sur la terrasse.",
+tg1:"Vue sur la vallée",tg2:"Piscine à débordement",tg3:"Domaine sécurisé",
+v2c1:"Extérieur · Le patio",v2c2:"Intérieur · La salle à manger",v2e:"Villa sur patio",v2t:"La Villa du Patio",
+v2:"Un monde privé organisé autour de l'eau et des jardins tropicaux, pensé pour les longues soirées et les réceptions.",
+tg4:"Intimité totale",tg5:"Jardin tropical",tg6:"Vie dedans-dehors",
+pr_eyebrow:"Votre projet",pr_title:"Comment souhaitez-vous <em>vivre</em> Escazú ?",
+pf1t:"Une résidence secondaire",pf1:"Pour de longs séjours au soleil, avec une maison entretenue pendant votre absence.",
+pf2t:"Une nouvelle vie",pf2:"S'installer en famille : écoles, trajets, santé, résidence. Nous pensons à tout avec vous.",
+pf3t:"Un investissement",pf3:"Préservation du capital, revenus locatifs, résidence : nous analysons le vrai potentiel de chaque bien.",
+pf4t:"Une maison bâtie pour vous",pf4:"Votre terrain, vos plans, vos matériaux. Nous concevons et construisons votre villa ou votre condo sur mesure, clés en main.",
+pf_cta:"Parlons-en →",
+mt_eyebrow:"Pourquoi acheter avec Property Masters",mt_title:"De A à Z, <em>vous n'êtes jamais seul.</em>",
+mt_text:"Acheter dans un autre pays, c'est une autre langue, d'autres lois, d'autres habitudes. Notre équipe expérimentée connaît le marché, les quartiers et les bonnes personnes, et comme constructeurs, nous savons ce qui se cache derrière chaque mur. Un conseiller dédié suit votre projet du début à la fin.",
+s1t:"L'écoute",s1:"Un appel privé pour comprendre votre vie, votre budget et votre calendrier, où que vous soyez dans le monde.",
+s2t:"Une sélection sur mesure",s2:"Uniquement des biens que nous avons visités nous-mêmes, y compris hors marché, avec un avis honnête sur chacun.",s2a:"Visites vidéo détaillées en direct",s2b:"Analyse du quartier et des prix",
+s3t:"Votre visite",s3:"Un itinéraire sur mesure : accueil à l'aéroport, chauffeur privé, visites, et du temps pour ressentir le quartier.",
+s4t:"La sécurité",s4:"Nous travaillons avec des avocats et notaires indépendants pour que chaque étape soit vérifiée.",s4a:"Vérification du titre au Registre national",s4b:"Hypothèques, permis et règlement de copropriété",s4c:"Fonds placés en séquestre (escrow)",
+s5t:"Négociation et signature",s5:"Nous négocions dans votre intérêt et coordonnons la signature, sur place ou à distance par procuration.",
+s6t:"Après les clés",s6:"Nos partenaires prennent le relais, coordonnés par nous.",s6a:"Résidence et compte bancaire",s6b:"Décoration, ameublement, rénovation par notre équipe de construction",s6c:"Gestion du bien et location",
+pm1t:"Expérience",pm1:"Une équipe ancrée au Costa Rica qui connaît chaque rue et chaque immeuble.",
+pm2t:"Transparence",pm2:"Chaque frais expliqué avant que vous vous engagiez. Aucune surprise.",
+pm3t:"Discrétion",pm3:"Votre projet, votre budget et votre identité restent confidentiels.",
+pm4t:"Votre langue",pm4:"Nous travaillons avec vous en français, en anglais et en espagnol.",
+f_eyebrow:"Acheter depuis l'étranger",f_title:"De Montréal, Paris, Dubaï ou New York, <em>c'est simple.</em>",
+f_text:"La plupart de nos clients commencent leur recherche depuis chez eux. Voici les questions qu'ils nous posent le plus souvent.",f_cta:"Posez votre question",
+q1:"Un étranger peut-il vraiment devenir propriétaire au Costa Rica ?",a1:"Oui. En dehors de la zone maritime côtière, qui ne concerne pas Escazú, les étrangers ont les mêmes droits de propriété que les citoyens costaricains. Le bien peut être détenu en votre nom ou via une société locale, selon votre situation fiscale et successorale.",
+q2:"Puis-je découvrir un bien avant de voyager ?",a2:"Bien sûr. Nous organisons des visites vidéo en direct et vous montrons exactement ce qui compte pour vous : la vue, la lumière, les finitions, la rue, le quartier le soir.",
+q3:"Puis-je acheter sans être présent ?",a3:"Oui. Avec une procuration préparée par un avocat, l'achat peut se conclure à distance. Les fonds restent en séquestre jusqu'à l'inscription du transfert.",
+q4:"Dans quelle devise les prix sont-ils indiqués ?",a4:"Les biens de prestige sont généralement affichés en dollars américains. Indiquez votre budget dans votre devise (EUR, CAD, GBP, CHF…) : nous convertissons et comparons pour vous, frais de change et de transfert compris.",
+q5:"Acheter me donne-t-il la résidence ?",a5:"Pas automatiquement, mais un investissement immobilier admissible peut appuyer une demande de résidence d'investisseur. D'autres voies existent pour les retraités, les personnes à revenus stables et les travailleurs à distance. Nous vous mettons en relation avec des avocats en immigration spécialisés.",
+q6:"Quels frais s'ajoutent au prix ?",a6:"Prévoyez la taxe de transfert, l'inscription et les honoraires du notaire, qui représentent généralement quelques pour cent du prix. Nous vous remettons une estimation détaillée avant toute offre.",
+c_eyebrow:"Consultation privée",c_title:"Parlons de <em>votre</em> Escazú.",
+c_text:"Parlez-nous de votre projet. Sous 24 heures, un conseiller vous contacte avec une première sélection pensée pour vous. Sans engagement, en toute discrétion.",c_phone:"Téléphone",
+fl_name:"Nom complet",fl_mail:"Courriel",fl_tel:"Téléphone / WhatsApp",fl_country:"Pays de résidence",fl_proj:"Votre projet",fl_budget:"Budget (USD)",fl_msg:"Ce qui compte le plus pour vous",
+o1:"Une résidence secondaire",o2:"M'installer au Costa Rica",o3:"Un investissement",o4:"Un condo / pied-à-terre",
+fl_note:"Vos informations restent confidentielles et servent uniquement à répondre à votre demande.",fl_send:"Envoyer ma demande",
+legal:"© Property Masters · Costa Rica. Les images de résidences de cette page sont des illustrations architecturales générées par IA et ne montrent pas de biens précis à vendre. Les informations juridiques et fiscales sont données à titre indicatif et doivent être confirmées par un conseiller indépendant."
+},
+es:{
+nav7:"Construcción",m4b:"Encontrar · Construir",m4:"Villas, casas, condominios",
+b_eyebrow:"Property Masters Construcción",b_title:"No solo encontramos su casa. <em>La construimos.</em>",
+b_text:"Property Masters es también una empresa constructora dedicada a casas, villas y condominios de lujo. Un solo equipo diseña, construye y entrega: su proyecto mantiene una sola visión, un solo presupuesto y un solo responsable.",
+bt1:"Villas",bt1p:"A la medida, en su lote o el nuestro",bt2:"Casas de lujo",bt2p:"Residencias familiares contemporáneas",bt3:"Condominios",bt3p:"Proyectos boutique con acabados premium",
+bs1:"<b>El lote.</b> Encontramos y verificamos el terreno adecuado: vista, acceso, suelo, uso de suelo.",
+bs2:"<b>El diseño.</b> Arquitectura adaptada al clima y a la pendiente, abierta al exterior, con materiales naturales.",
+bs3:"<b>Los permisos.</b> Gestionamos planos y aprobaciones ante el colegio profesional y la municipalidad.",
+bs4:"<b>La construcción.</b> Supervisión en obra, control de calidad y avances en fotos y video, viva donde viva.",
+bs5:"<b>La entrega.</b> Llave en mano: amueblada, con paisajismo, lista para vivir o alquilar.",
+b_cta:"Hablar de un proyecto de construcción",o5:"Construir una villa, casa o condominio a la medida",
+nav1:"Por qué Costa Rica",nav2:"Escazú",nav3:"Residencias",nav4:"Nuestro método",nav5:"Comprar desde el extranjero",nav6:"Contacto",
+h_eyebrow:"Escazú · Costa Rica · Bienes raíces y construcción de lujo",
+h_title:"El valle <em>a sus pies.</em> El mundo a su alcance.",
+h_text:"Despierte sobre las luces de San José, en una eterna primavera, a veinte minutos de un aeropuerto internacional. En Escazú, la dirección más buscada de Costa Rica, encontramos, o construimos, la casa que corresponde a la vida que usted imagina.",
+h_cta1:"Recibir una selección privada",h_cta2:"Descubrir las residencias",
+m1:"Primavera todo el año",m2:"De San José",m3:"Un equipo, cada etapa",
+i_eyebrow:"Una invitación",
+i_quote:"Imagine su café de la mañana en la terraza, las montañas aún entre la neblina, <em>y nada más de qué preocuparse.</em>",
+i_text:"Segunda residencia, nueva vida o inversión duradera: comprar en el extranjero debe ser un placer, no un riesgo. Property Masters acompaña a familias e inversionistas de todos los continentes, con discreción, experiencia local, nuestra propia constructora y un solo interlocutor, desde la primera llamada hasta la entrega de llaves, y mucho después.",
+cr_eyebrow:"Por qué Costa Rica",cr_title:"Un país que se <em>elige</em> para toda la vida.",
+cr_text:"Costa Rica reúne lo que rara vez va junto: estabilidad política, naturaleza protegida, salud de calidad y apertura hacia los propietarios extranjeros.",
+p1t:"Estabilidad",p1:"Una de las democracias más antiguas de América, que abolió su ejército en 1948 para invertir en educación y salud.",
+p2n:"Mismos derechos",p2t:"Propiedad segura",p2:"Los extranjeros pueden ser propietarios a su nombre, con los mismos derechos que los costarricenses, inscritos en el Registro Nacional. No se requiere residencia para comprar.",
+p3t:"Un camino a la residencia",p3:"Una inversión inmobiliaria desde USD 150 000 puede respaldar una solicitud de residencia como inversionista para usted y su familia.",
+p4t:"Impuestos moderados",p4:"Impuesto municipal anual de 0,25 % del valor registrado, más un impuesto progresivo a casas de lujo solo por encima de cierto valor de construcción.",
+p5t:"Naturaleza abundante",p5:"Cerca del 5 % de la biodiversidad del planeta y una electricidad generada casi totalmente con fuentes renovables.",
+p6t:"Un estilo de vida",p6:"Hogar de una de las Zonas Azules del mundo, conocidas por su longevidad. Aquí la calidad de vida no es un eslogan, es una cultura.",
+cr_note:"Cifras indicativas y sujetas a cambios. Los umbrales de residencia y los impuestos se confirman caso por caso con un abogado independiente durante su compra.",
+e_eyebrow:"Por qué Escazú",e_title:"Las colinas donde <em>todos</em> quieren vivir.",
+e_text:"En las laderas oeste del Valle Central, Escazú es hogar de diplomáticos, ejecutivos y familias internacionales. Condominios privados, vistas a la ciudad, noches frescas y todos los servicios a la puerta: la comodidad de una capital con la calma de la montaña.",
+d1:"Centro de San José",d2:"Aeropuerto Internacional Juan Santamaría (SJO)",d3:"Playas del Pacífico",d4:"Colegios internacionales, hospital privado, gastronomía",d4b:"En la zona",
+l1t:"Familias",l1:"Algunos de los colegios bilingües e internacionales más reconocidos del país están en Escazú y sus alrededores.",
+l2t:"Salud",l2:"Atención médica privada con acreditación internacional, a minutos de casa.",
+l3t:"Conectada",l3:"Vuelos directos a Norteamérica y Europa, internet de fibra: la base ideal para trabajar a distancia.",
+l4t:"Estilo de vida",l4:"Restaurantes, boutiques, golf y senderos en las montañas de Escazú, a pocos minutos.",
+r_eyebrow:"Residencias exclusivas",r_title:"Por dentro y por fuera, <em>una vida por imaginar.</em>",
+r_text:"Cada propiedad que presentamos es visitada y evaluada por nuestro equipo. Estas son dos atmósferas arquitectónicas que inspiran las propiedades que buscamos para nuestros clientes.",
+v1c1:"Exterior · La terraza",v1c2:"Interior · La sala",v1e:"Villa en la colina",v1t:"Villa de las Colinas",
+v1:"Piedra, madera y vidrio, una piscina infinita frente al valle, espacios que se abren a la terraza.",
+tg1:"Vista al valle",tg2:"Piscina infinita",tg3:"Condominio seguro",
+v2c1:"Exterior · El patio",v2c2:"Interior · El comedor",v2e:"Villa con patio",v2t:"Villa del Patio",
+v2:"Un mundo privado alrededor del agua y de jardines tropicales, pensado para largas veladas y reuniones.",
+tg4:"Privacidad total",tg5:"Jardín tropical",tg6:"Vida interior-exterior",
+pr_eyebrow:"Su proyecto",pr_title:"¿Cómo desea <em>vivir</em> Escazú?",
+pf1t:"Una segunda residencia",pf1:"Para largas estancias al sol, con una casa cuidada mientras usted no está.",
+pf2t:"Una nueva vida",pf2:"Mudarse en familia: colegios, trayectos, salud, residencia. Pensamos en todo con usted.",
+pf3t:"Una inversión",pf3:"Preservación del capital, ingresos por alquiler, residencia: analizamos el potencial real de cada propiedad.",
+pf4t:"Una casa construida para usted",pf4:"Su lote, sus planos, sus materiales. Diseñamos y construimos su villa o condominio a la medida, llave en mano.",
+pf_cta:"Hablemos →",
+mt_eyebrow:"Por qué comprar con Property Masters",mt_title:"De la A a la Z, <em>nunca está solo.</em>",
+mt_text:"Comprar en otro país significa otro idioma, otras leyes, otras costumbres. Nuestro equipo con experiencia conoce el mercado, los barrios y a las personas indicadas, y como constructores sabemos lo que hay detrás de cada pared. Un asesor dedicado acompaña su proyecto de principio a fin.",
+s1t:"Escuchar",s1:"Una llamada privada para entender su vida, su presupuesto y sus tiempos, esté donde esté en el mundo.",
+s2t:"Selección a la medida",s2:"Solo propiedades que hemos visitado personalmente, incluidas oportunidades fuera del mercado, con una opinión honesta de cada una.",s2a:"Recorridos en video en vivo",s2b:"Análisis del barrio y de precios",
+s3t:"Su visita",s3:"Un itinerario a la medida: recibimiento en el aeropuerto, chofer privado, visitas y tiempo para sentir el barrio.",
+s4t:"Seguridad",s4:"Trabajamos con abogados y notarios independientes para que cada paso esté verificado.",s4a:"Estudio de título en el Registro Nacional",s4b:"Gravámenes, permisos y reglamento del condominio",s4c:"Fondos en custodia (escrow)",
+s5t:"Negociación y cierre",s5:"Negociamos en su interés y coordinamos la firma, en persona o a distancia mediante poder.",
+s6t:"Después de las llaves",s6:"Nuestros aliados continúan, coordinados por nosotros.",s6a:"Residencia y cuenta bancaria",s6b:"Diseño interior, mobiliario, remodelación con nuestro equipo de construcción",s6c:"Administración y alquiler",
+pm1t:"Experiencia",pm1:"Un equipo arraigado en Costa Rica que conoce cada calle y cada edificio.",
+pm2t:"Transparencia",pm2:"Cada costo explicado antes de comprometerse. Sin sorpresas.",
+pm3t:"Discreción",pm3:"Su proyecto, su presupuesto y su identidad son confidenciales.",
+pm4t:"Su idioma",pm4:"Trabajamos con usted en español, inglés y francés.",
+f_eyebrow:"Comprar desde el extranjero",f_title:"Desde Toronto, Madrid, Dubái o Nueva York, <em>es sencillo.</em>",
+f_text:"La mayoría de nuestros clientes empiezan su búsqueda desde casa. Estas son las preguntas que más nos hacen.",f_cta:"Haga su pregunta",
+q1:"¿Un extranjero puede realmente ser propietario en Costa Rica?",a1:"Sí. Fuera de la zona marítimo-terrestre, que no aplica a Escazú, los extranjeros tienen los mismos derechos de propiedad que los costarricenses. La propiedad puede estar a su nombre o a nombre de una sociedad local, según su planificación fiscal y sucesoria.",
+q2:"¿Puedo ver una propiedad antes de viajar?",a2:"Claro. Organizamos recorridos en video en vivo y le mostramos exactamente lo que le importa: la vista, la luz, los acabados, la calle, el barrio de noche.",
+q3:"¿Puedo comprar sin estar presente?",a3:"Sí. Con un poder preparado por un abogado, la compra puede completarse a distancia. Los fondos permanecen en custodia hasta la inscripción del traspaso.",
+q4:"¿En qué moneda están los precios?",a4:"Las propiedades de lujo suelen publicarse en dólares estadounidenses. Indíquenos su presupuesto en su moneda (EUR, CAD, GBP, MXN…) y convertimos y comparamos por usted, incluidos los costos de cambio y transferencia.",
+q5:"¿Comprar me da la residencia?",a5:"No de forma automática, pero una inversión inmobiliaria que califique puede respaldar una solicitud de residencia como inversionista. Existen otras vías para pensionados, rentistas y trabajadores remotos. Le ponemos en contacto con abogados de migración especializados.",
+q6:"¿Qué costos se suman al precio?",a6:"Considere el impuesto de traspaso, la inscripción y los honorarios notariales, que suelen representar unos pocos puntos porcentuales del precio. Le entregamos un estimado detallado antes de cualquier oferta.",
+c_eyebrow:"Consulta privada",c_title:"Hablemos de <em>su</em> Escazú.",
+c_text:"Cuéntenos su proyecto. En menos de 24 horas, un asesor le contactará con una primera selección pensada para usted. Sin compromiso, con total discreción.",c_phone:"Teléfono",
+fl_name:"Nombre completo",fl_mail:"Correo",fl_tel:"Teléfono / WhatsApp",fl_country:"País de residencia",fl_proj:"Su proyecto",fl_budget:"Presupuesto (USD)",fl_msg:"Lo que más le importa",
+o1:"Una segunda residencia",o2:"Mudarme a Costa Rica",o3:"Una inversión",o4:"Un condominio / pied-à-terre",
+fl_note:"Su información es confidencial y solo se usa para responder a su solicitud.",fl_send:"Enviar mi solicitud",
+legal:"© Property Masters · Costa Rica. Las imágenes de residencias de esta página son ilustraciones arquitectónicas generadas por IA y no muestran propiedades específicas en venta. La información legal y fiscal es orientativa y debe confirmarse con un asesor independiente."
+}};
+const nodes=[...document.querySelectorAll('[data-i]')];
+nodes.forEach(n=>n.dataset.en=n.innerHTML);
+function setLang(l){
+  if(!T[l]&&l!=='en')l='en';
+  nodes.forEach(n=>{const v=l==='en'?n.dataset.en:T[l][n.dataset.i];if(v!=null)n.innerHTML=v});
+  document.documentElement.lang=l;
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  try{localStorage.setItem('pm-lang',l)}catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+let saved=null;try{saved=localStorage.getItem('pm-lang')}catch(e){}
+const nav=(navigator.language||'en').slice(0,2);
+setLang(saved||(['fr','es'].includes(nav)?nav:'en'));
+
+const hd=document.querySelector('header');
+const onS=()=>hd.classList.toggle('solid',scrollY>40);onS();addEventListener('scroll',onS,{passive:true});
+const bg=document.querySelector('.burger');
+bg.onclick=()=>{const o=hd.classList.toggle('open');bg.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
+document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>{hd.classList.remove('open');bg.setAttribute('aria-expanded',false);document.body.style.overflow=''}));
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+const lb=document.querySelector('.lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('.villa figure').forEach(f=>f.onclick=()=>{const i=f.querySelector('img');lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('open')});
+lb.onclick=e=>{if(e.target!==lbi)lb.classList.remove('open')};
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+
+document.querySelectorAll('[data-p]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('f-proj').value=a.dataset.p}));
+
+document.getElementById('lead').addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;
+  if(!f.name.value.trim()||!f.email.checkValidity()){(f.name.value.trim()?f.email:f.name).focus();return}
+  const p=f.project.options[f.project.selectedIndex].text;
+  const body=`Name: ${f.name.value}\nEmail: ${f.email.value}\nPhone: ${f.phone.value}\nCountry: ${f.country.value}\nProject: ${p}\nBudget: ${f.budget.value}\n\n${f.message.value}`;
+  location.href='mailto:hello@propertymasters.cr?subject='+encodeURIComponent('Escazú · '+p+' · '+f.name.value)+'&body='+encodeURIComponent(body);
+});
+</script>
+</body>
+</html>
