@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Escazú, Costa Rica · Luxury Homes, Villas &amp; Condos | Property Masters</title>
 <meta name="claude:search" content="A luxury real estate landing page for Escazú, Costa Rica, in English, French and Spanish. Visitors read why to buy in Costa Rica and Escazú, see villa illustrations, learn about custom home construction and an A-to-Z buying process, and send a request through a contact form. Dark and ivory palette with gold accents and serif headlines, like a high-end property brochure.">
-<meta name="description" content="Luxury homes, villas and condos in Escazú, Costa Rica. Property Masters finds, designs and builds your property and guides international buyers from A to Z.">
+<meta name="description" content="Luxury homes, villas and condos in Escazú, Costa Rica. Property Masters finds, designs and builds your property and guides buyers from Canada and the United States from A to Z.">
 <meta property="og:title" content="Escazú, Costa Rica · Private Residences | Property Masters">
 <meta property="og:description" content="Above the valley, close to everything. Luxury homes in Escazú with a team that guides you from A to Z.">
 <meta property="og:image" content="img/hero.webp">
@@ -300,8 +300,9 @@ footer .legal{padding-top:30px;font-size:.75rem;line-height:1.7;max-width:70em}
     <div class="meta">
       <div><b>≈ 22°C</b><span data-i="m1">Spring all year</span></div>
       <div><b>20 min</b><span data-i="m2">From San José</span></div>
+      <div><b data-i="tzb">CST</b><span data-i="tz">Central time, all year</span></div>
       <div><b data-i="m4b">Find · Build</b><span data-i="m4">Villas, homes, condos</span></div>
-      <div><b>A → Z</b><span data-i="m3">One team, every step</span></div>
+      
     </div>
   </div>
 </section>
@@ -474,16 +475,18 @@ footer .legal{padding-top:30px;font-size:.75rem;line-height:1.7;max-width:70em}
   <div class="wrap grid">
     <div class="rv">
       <p class="eyebrow" data-i="f_eyebrow">Buying from abroad</p>
-      <h2 style="margin-top:18px" data-i="f_title">From Toronto, Paris, Dubai or New York, <em>it is simple.</em></h2>
-      <p class="lead" style="margin-top:26px" data-i="f_text">Most of our clients start their search from home. Here are the questions they ask us most often.</p>
+      <h2 style="margin-top:18px" data-i="f_title">From Toronto, Montréal, New York or Miami, <em>it is simple.</em></h2>
+      <p class="lead" style="margin-top:26px" data-i="f_text">Most of our clients live in Canada or the United States and start their search from home. Here are the questions they ask us most often.</p>
       <a class="btn btn-ink" style="margin-top:36px" href="#contact" data-i="f_cta">Ask your question</a>
     </div>
     <div class="faq rv">
       <details open><summary data-i="q1">Can a foreigner really own property in Costa Rica?</summary><p data-i="a1">Yes. Outside the coastal maritime zone, which does not concern Escazú, foreigners have the same ownership rights as Costa Rican citizens. Property can be held in your own name or through a local company, depending on your tax and estate planning.</p></details>
       <details><summary data-i="q2">Can I see a property before I travel?</summary><p data-i="a2">Of course. We organise live video tours and show you exactly what matters to you: the view, the light, the finishes, the street, the neighbourhood at night.</p></details>
       <details><summary data-i="q3">Can I buy without being present?</summary><p data-i="a3">Yes. With a power of attorney prepared by a lawyer, the purchase can be completed remotely. Funds are held in escrow until the transfer is registered.</p></details>
-      <details><summary data-i="q4">In which currency are prices quoted?</summary><p data-i="a4">Luxury properties are generally listed in US dollars. Share your budget in your own currency (EUR, CAD, GBP, CHF…) and we will convert and compare for you, including exchange and transfer costs.</p></details>
+      <details><summary data-i="q4">In which currency are prices quoted?</summary><p data-i="a4">Properties are listed in US dollars. Canadian buyers can share their budget in CAD: we convert it and compare for you, including exchange and transfer fees, so you know the real cost in your own currency.</p></details>
       <details><summary data-i="q5">Does buying give me residency?</summary><p data-i="a5">Not automatically, but a qualifying property investment can support an investor residency application. Other routes exist for retirees, people with stable income and remote workers. We connect you with specialised immigration lawyers.</p></details>
+      <details><summary data-i="q7">How far is it from Canada and the United States?</summary><p data-i="a7">There are direct flights to San José (SJO) from Toronto and Montréal, depending on the season, and from many US cities such as Miami, Houston, Atlanta, New York and Los Angeles. Costa Rica stays on Central Standard Time all year: one or two hours behind Toronto and New York, so you can call us during your working day.</p></details>
+      <details><summary data-i="q8">What about taxes in Canada or the United States?</summary><p data-i="a8">Owning property abroad can have tax and reporting obligations in your home country. Talk to your Canadian or US tax advisor before buying. We give them all the documents they need.</p></details>
       <details><summary data-i="q6">What are the costs on top of the price?</summary><p data-i="a6">Plan for transfer tax, registration and notary fees, which together usually represent a few percent of the price. We give you a detailed estimate before any offer.</p></details>
     </div>
   </div>
@@ -506,8 +509,12 @@ footer .legal{padding-top:30px;font-size:.75rem;line-height:1.7;max-width:70em}
     <form class="rv" id="lead" novalidate>
       <div><label for="f-name" data-i="fl_name">Full name</label><input id="f-name" name="name" autocomplete="name" required></div>
       <div><label for="f-mail" data-i="fl_mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
-      <div><label for="f-tel" data-i="fl_tel">Phone / WhatsApp</label><input id="f-tel" name="phone" type="tel" autocomplete="tel"></div>
-      <div><label for="f-country" data-i="fl_country">Country of residence</label><input id="f-country" name="country" autocomplete="country-name"></div>
+      <div><label for="f-tel" data-i="fl_tel">Phone / WhatsApp</label><input id="f-tel" name="phone" type="tel" autocomplete="tel" placeholder="+1"></div>
+      <div><label for="f-country" data-i="fl_country">Country of residence</label><select id="f-country" name="country">
+          <option value="Canada">Canada</option>
+          <option value="United States" data-i="c_us">United States</option>
+          <option value="Other" data-i="c_other">Other country</option>
+        </select></div>
       <div><label for="f-proj" data-i="fl_proj">Your project</label>
         <select id="f-proj" name="project">
           <option value="second" data-i="o1">A second home</option>
@@ -516,10 +523,14 @@ footer .legal{padding-top:30px;font-size:.75rem;line-height:1.7;max-width:70em}
           <option value="condo" data-i="o4">A condo / pied-à-terre</option>
           <option value="build" data-i="o5">Build a custom villa, home or condo</option>
         </select></div>
-      <div><label for="f-budget" data-i="fl_budget">Budget (USD)</label>
+      <div><label for="f-budget" data-i="fl_budget">Budget</label>
         <select id="f-budget" name="budget">
           <option>$300k – $600k</option><option>$600k – $1M</option><option>$1M – $2M</option><option>$2M +</option><option value="open" data-i="o6">Not decided yet</option>
         </select></div>
+      <div><label for="f-cur" data-i="fl_cur">Currency</label>
+        <select id="f-cur" name="currency"><option value="USD">USD $</option><option value="CAD">CAD $</option></select></div>
+      <div><label for="f-when" data-i="fl_when">When would you like to buy?</label>
+        <select id="f-when" name="when"><option value="0-6" data-i="w1">Within 6 months</option><option value="6-12" data-i="w2">In 6 to 12 months</option><option value="12+" data-i="w3">Later, I am exploring</option></select></div>
       <div class="full"><label for="f-msg" data-i="fl_msg">What matters most to you (optional)</label><textarea id="f-msg" name="message"></textarea></div>
       <div class="full form-foot">
         <small data-i="fl_note">Reply within 24 hours. Your information stays confidential and is only used to answer your request.</small>
@@ -550,6 +561,10 @@ footer .legal{padding-top:30px;font-size:.75rem;line-height:1.7;max-width:70em}
 <script>
 const T={
 fr:{
+tzb:"CST",tz:"Heure du Centre, toute l'année",
+q7:"À quelle distance du Canada et des États-Unis ?",a7:"Il existe des vols directs vers San José (SJO) depuis Toronto et Montréal, selon la saison, et depuis de nombreuses villes américaines comme Miami, Houston, Atlanta, New York et Los Angeles. Le Costa Rica reste à l'heure normale du Centre toute l'année : une ou deux heures de moins qu'à Montréal et Toronto, ce qui permet de nous appeler pendant votre journée de travail.",
+q8:"Et les impôts au Canada ou aux États-Unis ?",a8:"Posséder un bien à l'étranger peut entraîner des obligations fiscales et des déclarations dans votre pays. Parlez-en à votre fiscaliste canadien ou américain avant d'acheter. Nous lui fournissons tous les documents nécessaires.",
+c_us:"États-Unis",c_other:"Autre pays",fl_cur:"Devise",fl_when:"Quand souhaitez-vous acheter ?",w1:"D'ici 6 mois",w2:"Dans 6 à 12 mois",w3:"Plus tard, je m'informe",fl_budget:"Budget",
 nav_cta:"Sélection privée",cta_mid:"Parler à un conseiller",e_cta:"Voir les biens disponibles à Escazú",h_reassure:"Réponse sous 24 heures · Sans engagement · En français, anglais ou espagnol",o6:"Pas encore décidé",fl_done:"Votre application de courriel devrait s'ouvrir avec votre demande prête à envoyer. Si rien ne s'ouvre, écrivez à hello@propertymasters.cr ou sur WhatsApp au +506 7010 1234.",
 nav7:"Construction",m4b:"Trouver · Bâtir",m4:"Villas, maisons, condos",
 b_eyebrow:"Property Masters Construction",b_title:"Et si la maison n'existe pas encore, <em>nous la construisons.</em>",
@@ -612,22 +627,26 @@ pm1t:"Expérience",pm1:"Une équipe ancrée au Costa Rica qui connaît chaque ru
 pm2t:"Transparence",pm2:"Chaque frais expliqué avant que vous vous engagiez. Aucune surprise.",
 pm3t:"Discrétion",pm3:"Votre projet, votre budget et votre identité restent confidentiels.",
 pm4t:"Votre langue",pm4:"Nous travaillons avec vous en français, en anglais et en espagnol.",
-f_eyebrow:"Acheter depuis l'étranger",f_title:"De Montréal, Paris, Dubaï ou New York, <em>c'est simple.</em>",
-f_text:"La plupart de nos clients commencent leur recherche depuis chez eux. Voici les questions qu'ils nous posent le plus souvent.",f_cta:"Posez votre question",
+f_eyebrow:"Acheter depuis l'étranger",f_title:"De Montréal, Toronto, New York ou Miami, <em>c'est simple.</em>",
+f_text:"La plupart de nos clients vivent au Canada ou aux États-Unis et commencent leur recherche depuis chez eux. Voici les questions qu'ils nous posent le plus souvent.",f_cta:"Posez votre question",
 q1:"Un étranger peut-il vraiment devenir propriétaire au Costa Rica ?",a1:"Oui. En dehors de la zone maritime côtière, qui ne concerne pas Escazú, les étrangers ont les mêmes droits de propriété que les citoyens costaricains. Le bien peut être détenu en votre nom ou via une société locale, selon votre situation fiscale et successorale.",
 q2:"Puis-je découvrir un bien avant de voyager ?",a2:"Bien sûr. Nous organisons des visites vidéo en direct et vous montrons exactement ce qui compte pour vous : la vue, la lumière, les finitions, la rue, le quartier le soir.",
 q3:"Puis-je acheter sans être présent ?",a3:"Oui. Avec une procuration préparée par un avocat, l'achat peut se conclure à distance. Les fonds restent en séquestre jusqu'à l'inscription du transfert.",
-q4:"Dans quelle devise les prix sont-ils indiqués ?",a4:"Les biens de prestige sont généralement affichés en dollars américains. Indiquez votre budget dans votre devise (EUR, CAD, GBP, CHF…) : nous convertissons et comparons pour vous, frais de change et de transfert compris.",
+q4:"Dans quelle devise les prix sont-ils indiqués ?",a4:"Les biens sont affichés en dollars américains. Si vous êtes au Canada, donnez-nous votre budget en dollars canadiens : nous convertissons et comparons pour vous, frais de change et de transfert compris, pour que vous connaissiez le vrai coût dans votre devise.",
 q5:"Acheter me donne-t-il la résidence ?",a5:"Pas automatiquement, mais un investissement immobilier admissible peut appuyer une demande de résidence d'investisseur. D'autres voies existent pour les retraités, les personnes à revenus stables et les travailleurs à distance. Nous vous mettons en relation avec des avocats en immigration spécialisés.",
 q6:"Quels frais s'ajoutent au prix ?",a6:"Prévoyez la taxe de transfert, l'inscription et les honoraires du notaire, qui représentent généralement quelques pour cent du prix. Nous vous remettons une estimation détaillée avant toute offre.",
 c_eyebrow:"Consultation privée",c_title:"Parlons de <em>votre</em> Escazú.",
 c_text:"Parlez-nous de votre projet. Sous 24 heures, un conseiller vous contacte avec une première sélection pensée pour vous. Sans engagement, en toute discrétion.",c_phone:"Téléphone",
-fl_name:"Nom complet",fl_mail:"Courriel",fl_tel:"Téléphone / WhatsApp",fl_country:"Pays de résidence",fl_proj:"Votre projet",fl_budget:"Budget (USD)",fl_msg:"Ce qui compte le plus pour vous (facultatif)",
+fl_name:"Nom complet",fl_mail:"Courriel",fl_tel:"Téléphone / WhatsApp",fl_country:"Pays de résidence",fl_proj:"Votre projet",fl_msg:"Ce qui compte le plus pour vous (facultatif)",
 o1:"Une résidence secondaire",o2:"M'installer au Costa Rica",o3:"Un investissement",o4:"Un condo / pied-à-terre",
 fl_note:"Réponse sous 24 heures. Vos informations restent confidentielles et servent uniquement à répondre à votre demande.",fl_send:"Recevoir ma sélection",
 legal:"© Property Masters · Costa Rica. Les images de résidences de cette page sont des illustrations architecturales générées par IA et ne montrent pas de biens précis à vendre. Les informations juridiques et fiscales sont données à titre indicatif et doivent être confirmées par un conseiller indépendant."
 },
 es:{
+tzb:"CST",tz:"Hora del Centro, todo el año",
+q7:"¿Qué tan lejos está de Canadá y Estados Unidos?",a7:"Hay vuelos directos a San José (SJO) desde Toronto y Montreal, según la temporada, y desde muchas ciudades de Estados Unidos como Miami, Houston, Atlanta, Nueva York y Los Ángeles. Costa Rica mantiene la hora estándar del Centro todo el año: una o dos horas menos que Toronto y Nueva York, así que puede llamarnos durante su jornada.",
+q8:"¿Y los impuestos en Canadá o Estados Unidos?",a8:"Tener una propiedad en el extranjero puede implicar obligaciones fiscales y declaraciones en su país. Consulte a su asesor fiscal canadiense o estadounidense antes de comprar. Le entregamos todos los documentos necesarios.",
+c_us:"Estados Unidos",c_other:"Otro país",fl_cur:"Moneda",fl_when:"¿Cuándo desea comprar?",w1:"En los próximos 6 meses",w2:"En 6 a 12 meses",w3:"Más adelante, me estoy informando",fl_budget:"Presupuesto",
 nav_cta:"Selección privada",cta_mid:"Hablar con un asesor",e_cta:"Ver lo disponible en Escazú",h_reassure:"Respuesta en 24 horas · Sin compromiso · En español, inglés o francés",o6:"Aún no lo sé",fl_done:"Su aplicación de correo debería abrirse con su solicitud lista para enviar. Si no se abre, escriba a hello@propertymasters.cr o por WhatsApp al +506 7010 1234.",
 nav7:"Construcción",m4b:"Encontrar · Construir",m4:"Villas, casas, condominios",
 b_eyebrow:"Property Masters Construcción",b_title:"Y si la casa aún no existe, <em>la construimos.</em>",
@@ -690,17 +709,17 @@ pm1t:"Experiencia",pm1:"Un equipo arraigado en Costa Rica que conoce cada calle 
 pm2t:"Transparencia",pm2:"Cada costo explicado antes de comprometerse. Sin sorpresas.",
 pm3t:"Discreción",pm3:"Su proyecto, su presupuesto y su identidad son confidenciales.",
 pm4t:"Su idioma",pm4:"Trabajamos con usted en español, inglés y francés.",
-f_eyebrow:"Comprar desde el extranjero",f_title:"Desde Toronto, Madrid, Dubái o Nueva York, <em>es sencillo.</em>",
-f_text:"La mayoría de nuestros clientes empiezan su búsqueda desde casa. Estas son las preguntas que más nos hacen.",f_cta:"Haga su pregunta",
+f_eyebrow:"Comprar desde el extranjero",f_title:"Desde Toronto, Montreal, Nueva York o Miami, <em>es sencillo.</em>",
+f_text:"La mayoría de nuestros clientes viven en Canadá o Estados Unidos y empiezan su búsqueda desde casa. Estas son las preguntas que más nos hacen.",f_cta:"Haga su pregunta",
 q1:"¿Un extranjero puede realmente ser propietario en Costa Rica?",a1:"Sí. Fuera de la zona marítimo-terrestre, que no aplica a Escazú, los extranjeros tienen los mismos derechos de propiedad que los costarricenses. La propiedad puede estar a su nombre o a nombre de una sociedad local, según su planificación fiscal y sucesoria.",
 q2:"¿Puedo ver una propiedad antes de viajar?",a2:"Claro. Organizamos recorridos en video en vivo y le mostramos exactamente lo que le importa: la vista, la luz, los acabados, la calle, el barrio de noche.",
 q3:"¿Puedo comprar sin estar presente?",a3:"Sí. Con un poder preparado por un abogado, la compra puede completarse a distancia. Los fondos permanecen en custodia hasta la inscripción del traspaso.",
-q4:"¿En qué moneda están los precios?",a4:"Las propiedades de lujo suelen publicarse en dólares estadounidenses. Indíquenos su presupuesto en su moneda (EUR, CAD, GBP, MXN…) y convertimos y comparamos por usted, incluidos los costos de cambio y transferencia.",
+q4:"¿En qué moneda están los precios?",a4:"Las propiedades se publican en dólares estadounidenses. Si vive en Canadá, indíquenos su presupuesto en dólares canadienses: lo convertimos y comparamos por usted, incluidos los costos de cambio y transferencia, para que conozca el costo real en su moneda.",
 q5:"¿Comprar me da la residencia?",a5:"No de forma automática, pero una inversión inmobiliaria que califique puede respaldar una solicitud de residencia como inversionista. Existen otras vías para pensionados, rentistas y trabajadores remotos. Le ponemos en contacto con abogados de migración especializados.",
 q6:"¿Qué costos se suman al precio?",a6:"Considere el impuesto de traspaso, la inscripción y los honorarios notariales, que suelen representar unos pocos puntos porcentuales del precio. Le entregamos un estimado detallado antes de cualquier oferta.",
 c_eyebrow:"Consulta privada",c_title:"Hablemos de <em>su</em> Escazú.",
 c_text:"Cuéntenos su proyecto. En menos de 24 horas, un asesor le contactará con una primera selección pensada para usted. Sin compromiso, con total discreción.",c_phone:"Teléfono",
-fl_name:"Nombre completo",fl_mail:"Correo",fl_tel:"Teléfono / WhatsApp",fl_country:"País de residencia",fl_proj:"Su proyecto",fl_budget:"Presupuesto (USD)",fl_msg:"Lo que más le importa (opcional)",
+fl_name:"Nombre completo",fl_mail:"Correo",fl_tel:"Teléfono / WhatsApp",fl_country:"País de residencia",fl_proj:"Su proyecto",fl_msg:"Lo que más le importa (opcional)",
 o1:"Una segunda residencia",o2:"Mudarme a Costa Rica",o3:"Una inversión",o4:"Un condominio / pied-à-terre",
 fl_note:"Respuesta en 24 horas. Su información es confidencial y solo se usa para responder a su solicitud.",fl_send:"Recibir mi selección",
 legal:"© Property Masters · Costa Rica. Las imágenes de residencias de esta página son ilustraciones arquitectónicas generadas por IA y no muestran propiedades específicas en venta. La información legal y fiscal es orientativa y debe confirmarse con un asesor independiente."
@@ -735,11 +754,13 @@ addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')})
 
 document.querySelectorAll('[data-p]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('f-proj').value=a.dataset.p}));
 
+document.getElementById('f-country').addEventListener('change',e=>{document.getElementById('f-cur').value=e.target.value==='Canada'?'CAD':'USD'});
+document.getElementById('f-cur').value='CAD';
 document.getElementById('lead').addEventListener('submit',e=>{
   e.preventDefault();const f=e.target;
   if(!f.name.value.trim()||!f.email.checkValidity()){(f.name.value.trim()?f.email:f.name).focus();return}
   const p=f.project.options[f.project.selectedIndex].text;
-  const body=`Name: ${f.name.value}\nEmail: ${f.email.value}\nPhone: ${f.phone.value}\nCountry: ${f.country.value}\nProject: ${p}\nBudget: ${f.budget.value}\n\n${f.message.value}`;
+  const body=`Name: ${f.name.value}\nEmail: ${f.email.value}\nPhone: ${f.phone.value}\nCountry: ${f.country.value}\nProject: ${p}\nBudget: ${f.budget.value} ${f.currency.value}\nTimeline: ${f.when.options[f.when.selectedIndex].text}\n\n${f.message.value}`;
   document.querySelector('.done').classList.add('show');
   location.href='mailto:hello@propertymasters.cr?subject='+encodeURIComponent('Escazú · '+p+' · '+f.name.value)+'&body='+encodeURIComponent(body);
 });
