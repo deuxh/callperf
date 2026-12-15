@@ -37,6 +37,6 @@ cd dist && python3 -m http.server 8000
 
 1. Mettre les prix dans `src/config.js`.
 2. Brancher `formEndpoint` (Formspree, Basin, Getform…) pour recevoir les devis sans dépendre du logiciel de courriel du visiteur.
-3. Confirmer les volumes inscrits dans les forfaits (ex. « 10 à 15 téléconseillers », contenu de chaque forfait).
+3. Confirmer les volumes inscrits dans les forfaits (contenu de chaque forfait).
 4. Faire valider par un juriste les textes de conformité (Loi 25, RGPD, listes d'exclusion) et rédiger les pages Politique de confidentialité et Conditions d'utilisation, qui pointent pour l'instant vers la section Conformité.
 5. Confirmer si des campagnes en anglais et en espagnol sont possibles : la FAQ dit aujourd'hui « campagnes en français, autres langues sur demande ».

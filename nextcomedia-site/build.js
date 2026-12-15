@@ -114,7 +114,7 @@ function page(lang) {
     <div class="container header-inner">
       <a class="brand" href="${urlFor(lang)}" aria-label="Nextcomedia">
         <img src="/favicon.svg" alt="" width="34" height="34">
-        <span>Nextcomedia</span>
+        <span>nextcomedia</span>
       </a>
       <nav class="main-nav" id="main-nav" aria-label="Navigation">
         <ul>${navLinks.map(([h, l]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}<li class="nav-cta"><a class="btn btn-primary btn-block" href="#devis">${esc(t.nav.quote)}</a></li></ul>
@@ -286,7 +286,7 @@ function page(lang) {
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <p class="brand brand-light"><img src="/favicon.svg" alt="" width="30" height="30"><span>Nextcomedia</span></p>
+        <p class="brand brand-light"><img src="/favicon.svg" alt="" width="30" height="30"><span>nextcomedia</span></p>
         <p>${esc(t.footer.about)}</p>
       </div>
       <div>
@@ -310,7 +310,7 @@ function page(lang) {
     </div>
     <div class="container footer-bottom">
       <p class="footer-warning">${esc(t.footer.warning)}</p>
-      <p>© ${new Date().getFullYear()} Nextcomedia. ${esc(t.footer.rights)} · Québec (CA) · Bénin (BJ)</p>
+      <p>© ${new Date().getFullYear()} Nextcomedia. ${esc(t.footer.rights)} · Montréal (CA)</p>
     </div>
   </footer>
 

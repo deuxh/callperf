@@ -80,5 +80,14 @@ recommandé et le formulaire. Rien d'autre.
 
 Icônes : traits 1.75 px, style Lucide, dessinées en SVG en ligne, couleur
 `--primary` ou `--ink`. Pas d'émoji. Pas de photos de banque d'images :
-la crédibilité vient des faits (lieux, processus, conformité). Une carte
-schématique Montréal ↔ Cotonou sert d'illustration.
+la crédibilité vient des faits (lieux, processus, conformité). Le logo est un monogramme « N » en circuit (voir Logo).
+
+## Logo
+
+Monogramme « N » en circuit : un N blanc au trait dont les deux extrémités
+sont des nœuds, sur un carré `--primary` à coins arrondis (rayon 8 sur 32).
+Il évoque la mise en relation : un point de départ (le prospect), un point
+d'arrivée (le vendeur). Mot-symbole : « nextcomedia » en minuscules, Poppins
+700, interlettrage -0.02em, couleur `--ink` (blanc sur fond marine).
+Fichiers : `public/favicon.svg` (utilisé par le site) et `brand/`
+(pistes A, B, C et planche de comparaison).

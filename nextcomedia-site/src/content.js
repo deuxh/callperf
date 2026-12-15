@@ -10,19 +10,19 @@ module.exports = {
     meta: {
       title: 'Nextcomedia | Prospection et prise de rendez-vous B2B externalisées',
       description:
-        "Nextcomedia appelle vos prospects, les qualifie selon vos critères et réserve les rendez-vous de vos vendeurs. Assurance, immobilier, solaire, SaaS. Pilotage à Montréal, équipe à Cotonou.",
+        "Nextcomedia appelle vos prospects, les qualifie selon vos critères et réserve les rendez-vous de vos vendeurs. Assurance, immobilier, solaire, SaaS. Équipes d’appel dans plusieurs pays, pilotées depuis Montréal.",
     },
     skip: 'Aller au contenu',
     nav: { sectors: 'Secteurs', method: 'Méthode', pricing: 'Forfaits', compliance: 'Conformité', faq: 'FAQ', quote: 'Demander un devis', menu: 'Menu', language: 'Langue' },
     hero: {
-      eyebrow: 'Centre d’appels B2B · Montréal & Cotonou',
+      eyebrow: 'Centre d’appels B2B international · piloté depuis Montréal',
       title: 'Des rendez-vous qualifiés dans l’agenda de vos vendeurs.',
       lead:
         'Nextcomedia appelle vos prospects, vérifie qu’ils correspondent à vos critères et réserve le rendez-vous. Vos vendeurs ne parlent plus qu’à des gens qui ont un besoin réel.',
       ctaPrimary: 'Voir les forfaits',
       ctaSecondary: 'Demander un devis',
       facts: [
-        ['10 à 15', 'téléconseillers à Cotonou (Bénin)'],
+        ['International', 'équipes d’appel dans plusieurs pays et fuseaux horaires'],
         ['Montréal', 'supervision, déontologie et conformité'],
         ['24 à 48 h', 'pour une réponse à votre demande'],
       ],
@@ -51,10 +51,10 @@ module.exports = {
     },
     model: {
       eyebrow: 'Notre organisation',
-      title: 'Une équipe à Cotonou, une direction à Montréal.',
-      lead: 'Le plateau d’appels de Cotonou fait le travail au téléphone. L’équipe de Montréal fixe les règles, contrôle la qualité et répond de la conformité.',
+      title: 'Des équipes dans le monde, une direction à Montréal.',
+      lead: 'Nos équipes d’appel, réparties dans plusieurs pays, font le travail au téléphone. L’équipe de Montréal fixe les règles, contrôle la qualité et répond de la conformité.',
       cards: [
-        ['Cotonou, Bénin', 'Centre d’appels opérationnel', '10 à 15 téléconseillers formés à la prise de contact B2B. Cotonou est à UTC+1 : nos horaires recouvrent la journée de travail européenne et le matin nord-américain.'],
+        ['Plusieurs pays', 'Équipes d’appel', 'Des téléconseillers formés à la prise de contact B2B, répartis sur plusieurs fuseaux horaires. Nous plaçons votre campagne auprès de l’équipe la mieux adaptée à votre marché et à vos horaires.'],
         ['Montréal, Québec', 'Gouvernance et cadrage', 'Supervision d’affaires directe, contrôle déontologique, rédaction des scripts avec vous et suivi de la conformité.'],
       ],
       disclaimer: 'Nextcomedia n’est pas un cabinet de courtage et ne vend aucun produit financier ou d’assurance. Notre mandat s’arrête à la prise de contact, à la qualification et à la mise en relation avec des professionnels autorisés.',
@@ -91,7 +91,7 @@ module.exports = {
           name: 'Équipe dédiée',
           for: 'Pour les cabinets et réseaux qui veulent une équipe à eux.',
           period: 'onQuote',
-          features: ['10 à 15 téléconseillers réservés à vos campagnes', 'Plusieurs marchés et langues selon disponibilité', 'Évaluation des facteurs relatifs à la vie privée (ÉFVP / PIA)', 'Accords de confidentialité signés', 'Interlocuteur unique à Montréal'],
+          features: ['Des téléconseillers réservés à vos campagnes', 'Plusieurs marchés et langues selon disponibilité', 'Évaluation des facteurs relatifs à la vie privée (ÉFVP / PIA)', 'Accords de confidentialité signés', 'Interlocuteur unique à Montréal'],
         },
       ],
     },
@@ -154,18 +154,18 @@ module.exports = {
     meta: {
       title: 'Nextcomedia | Outsourced B2B prospecting and appointment setting',
       description:
-        'Nextcomedia calls your prospects, qualifies them against your criteria and books meetings for your sales team. Insurance, real estate, solar, SaaS. Managed from Montreal, calling team in Cotonou.',
+        'Nextcomedia calls your prospects, qualifies them against your criteria and books meetings for your sales team. Insurance, real estate, solar, SaaS. Calling teams in several countries, managed from Montreal.',
     },
     skip: 'Skip to content',
     nav: { sectors: 'Industries', method: 'Method', pricing: 'Plans', compliance: 'Compliance', faq: 'FAQ', quote: 'Get a quote', menu: 'Menu', language: 'Language' },
     hero: {
-      eyebrow: 'B2B call center · Montreal & Cotonou',
+      eyebrow: 'International B2B call center · managed from Montreal',
       title: 'Qualified meetings in your sales team’s calendar.',
       lead: 'Nextcomedia calls your prospects, checks they match your criteria and books the meeting. Your salespeople only talk to people with a real need.',
       ctaPrimary: 'See plans',
       ctaSecondary: 'Get a quote',
       facts: [
-        ['10 to 15', 'calling agents in Cotonou, Benin'],
+        ['International', 'calling teams across several countries and time zones'],
         ['Montreal', 'supervision, ethics and compliance'],
         ['24 to 48 h', 'to reply to your request'],
       ],
@@ -194,10 +194,10 @@ module.exports = {
     },
     model: {
       eyebrow: 'How we’re organized',
-      title: 'A team in Cotonou, management in Montreal.',
-      lead: 'The Cotonou call floor does the work on the phone. The Montreal team sets the rules, checks quality and answers for compliance.',
+      title: 'Teams around the world, management in Montreal.',
+      lead: 'Our calling teams, spread across several countries, do the work on the phone. The Montreal team sets the rules, checks quality and answers for compliance.',
       cards: [
-        ['Cotonou, Benin', 'Call center operations', '10 to 15 agents trained in B2B outreach. Cotonou is on UTC+1: our hours cover the European working day and the North American morning.'],
+        ['Several countries', 'Calling teams', 'Agents trained in B2B outreach, spread across several time zones. We place your campaign with the team best suited to your market and hours.'],
         ['Montreal, Quebec', 'Governance and setup', 'Direct business supervision, ethics review, scripts written with you and compliance follow-up.'],
       ],
       disclaimer: 'Nextcomedia is not a brokerage firm and sells no financial or insurance products. Our mandate stops at first contact, qualification and introduction to licensed professionals.',
@@ -234,7 +234,7 @@ module.exports = {
           name: 'Dedicated team',
           for: 'For firms and networks that want their own team.',
           period: 'onQuote',
-          features: ['10 to 15 agents reserved for your campaigns', 'Several markets and languages, subject to availability', 'Privacy impact assessment (PIA)', 'Signed confidentiality agreements', 'Single point of contact in Montreal'],
+          features: ['Agents reserved for your campaigns', 'Several markets and languages, subject to availability', 'Privacy impact assessment (PIA)', 'Signed confidentiality agreements', 'Single point of contact in Montreal'],
         },
       ],
     },
@@ -297,18 +297,18 @@ module.exports = {
     meta: {
       title: 'Nextcomedia | Prospección y agendamiento de citas B2B externalizados',
       description:
-        'Nextcomedia llama a sus prospectos, los califica según sus criterios y agenda las citas de su equipo comercial. Seguros, inmobiliario, solar, SaaS. Dirección en Montreal, equipo en Cotonú.',
+        'Nextcomedia llama a sus prospectos, los califica según sus criterios y agenda las citas de su equipo comercial. Seguros, inmobiliario, solar, SaaS. Equipos de llamadas en varios países, dirigidos desde Montreal.',
     },
     skip: 'Ir al contenido',
     nav: { sectors: 'Sectores', method: 'Método', pricing: 'Planes', compliance: 'Cumplimiento', faq: 'Preguntas', quote: 'Pedir presupuesto', menu: 'Menú', language: 'Idioma' },
     hero: {
-      eyebrow: 'Centro de llamadas B2B · Montreal y Cotonú',
+      eyebrow: 'Centro de llamadas B2B internacional · dirigido desde Montreal',
       title: 'Citas calificadas en la agenda de sus vendedores.',
       lead: 'Nextcomedia llama a sus prospectos, comprueba que cumplen sus criterios y agenda la cita. Sus vendedores solo hablan con personas que tienen una necesidad real.',
       ctaPrimary: 'Ver planes',
       ctaSecondary: 'Pedir presupuesto',
       facts: [
-        ['10 a 15', 'teleoperadores en Cotonú (Benín)'],
+        ['Internacional', 'equipos de llamadas en varios países y husos horarios'],
         ['Montreal', 'supervisión, deontología y cumplimiento'],
         ['24 a 48 h', 'para responder a su solicitud'],
       ],
@@ -337,10 +337,10 @@ module.exports = {
     },
     model: {
       eyebrow: 'Nuestra organización',
-      title: 'Un equipo en Cotonú, una dirección en Montreal.',
-      lead: 'La plataforma de Cotonú hace el trabajo al teléfono. El equipo de Montreal fija las reglas, controla la calidad y responde del cumplimiento.',
+      title: 'Equipos en todo el mundo, una dirección en Montreal.',
+      lead: 'Nuestros equipos de llamadas, repartidos en varios países, hacen el trabajo al teléfono. El equipo de Montreal fija las reglas, controla la calidad y responde del cumplimiento.',
       cards: [
-        ['Cotonú, Benín', 'Centro de llamadas operativo', '10 a 15 teleoperadores formados en prospección B2B. Cotonú está en UTC+1: nuestro horario cubre la jornada laboral europea y la mañana norteamericana.'],
+        ['Varios países', 'Equipos de llamadas', 'Teleoperadores formados en prospección B2B, repartidos en varios husos horarios. Asignamos su campaña al equipo más adecuado para su mercado y su horario.'],
         ['Montreal, Quebec', 'Gobernanza y encuadre', 'Supervisión directa, control deontológico, guiones redactados con usted y seguimiento del cumplimiento.'],
       ],
       disclaimer: 'Nextcomedia no es una correduría y no vende productos financieros ni de seguros. Nuestro mandato termina en el primer contacto, la calificación y la puesta en relación con profesionales autorizados.',
@@ -377,7 +377,7 @@ module.exports = {
           name: 'Equipo dedicado',
           for: 'Para firmas y redes que quieren su propio equipo.',
           period: 'onQuote',
-          features: ['10 a 15 teleoperadores reservados para sus campañas', 'Varios mercados e idiomas según disponibilidad', 'Evaluación de impacto en la privacidad (EIPD)', 'Acuerdos de confidencialidad firmados', 'Interlocutor único en Montreal'],
+          features: ['Teleoperadores reservados para sus campañas', 'Varios mercados e idiomas según disponibilidad', 'Evaluación de impacto en la privacidad (EIPD)', 'Acuerdos de confidencialidad firmados', 'Interlocutor único en Montreal'],
         },
       ],
     },
